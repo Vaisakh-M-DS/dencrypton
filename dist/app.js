@@ -215,11 +215,13 @@ paintStory();
 document.querySelectorAll('.feature').forEach(link => link.addEventListener('click', () => {
   sector.selectedIndex = industries.findIndex(([name]) => name === link.dataset.sector);
   showIndustry();
+  sector.focus({preventScroll:true});
 }));
 // Ease discrete wheel input. Touch, keyboard, zoom and nested controls stay native.
 let wheelFrame = 0;
 let destination = 0;
 let previousTime = 0;
+let position = 0;
 function stopGlide() {
   cancelAnimationFrame(wheelFrame);
   wheelFrame = 0;
@@ -227,20 +229,24 @@ function stopGlide() {
 function glide(time) {
   const elapsed = Math.min(64, time - previousTime);
   previousTime = time;
-  const gap = destination - scrollY;
-  const step = Math.max(1, Math.abs(gap) * (1 - Math.exp(-elapsed / 138)));
-  const next = Math.abs(gap) <= step ? destination : scrollY + Math.sign(gap) * step;
-  window.scrollTo({top:next, behavior:'instant'});
-  wheelFrame = next === destination ? 0 : requestAnimationFrame(glide);
+  // Integrate in fractional pixels so rounding in scrollY cannot stall the tail.
+  const limit = document.documentElement.scrollHeight - innerHeight;
+  destination = Math.max(0, Math.min(limit, destination));
+  position += (destination - position) * (1 - Math.exp(-elapsed / 156));
+  if (Math.abs(destination - position) < 1) position = destination;
+  window.scrollTo({top: position, behavior:'instant'});
+  wheelFrame = position === destination ? 0 : requestAnimationFrame(glide);
 }
 window.addEventListener('wheel', event => {
   if (!event.cancelable || event.ctrlKey || event.shiftKey || motion.matches || dialog.open ||
       Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.target.closest('input,select,textarea,[contenteditable]')) return;
   event.preventDefault();
   const unit = [1,16,innerHeight][event.deltaMode] || 1;
-  const origin = wheelFrame ? destination : scrollY;
+  const continuing = wheelFrame && Math.sign(destination - position) === Math.sign(event.deltaY);
+  const origin = continuing ? destination : scrollY;
   destination = Math.min(document.documentElement.scrollHeight-innerHeight,Math.max(0,origin + event.deltaY*unit));
   if (!wheelFrame) {
+    position = scrollY;
     previousTime = performance.now();
     wheelFrame = requestAnimationFrame(glide);
   }
@@ -258,7 +264,7 @@ if ('IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     }
   },{threshold:.12});
-  document.querySelectorAll('.showcase h2,.feature,.industry label').forEach(node => observer.observe(node));
+  document.querySelectorAll('.showcase h2,.feature,.industry-picker,.stack h2,.enquire h2,.chooser,footer nav').forEach(node => observer.observe(node));
 }
 document.querySelector('form').onsubmit = event => {
   event.preventDefault();

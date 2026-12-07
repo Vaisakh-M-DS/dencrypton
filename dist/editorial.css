@@ -5,3 +5,38 @@
 @media(max-width:720px){.poster h1{font-size:clamp(44px,10vw,80px)}.poster-copy p{position:static;width:min(85%,355px);margin:26px 0 0 auto}.poster-foot{font-size:10px;padding-top:16px}.talk,#menu{padding:9px 12px}.service-card{width:100%;margin-bottom:12vh;padding:22px}.gallery{gap:28px 12px}.photo{border-radius:12px;aspect-ratio:.8}.feature small{font-size:12px}.stack,.enquire{padding-block:56px}.chooser{gap:12px}.chooser select{font-size:16px;width:100%;max-width:62vw}.enquire{min-height:48vh}.stack h2,.enquire h2{margin-bottom:35px}footer{flex-wrap:wrap;gap:20px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.story{height:auto}.story-screen{position:relative;height:auto;min-height:65vh;padding:60px 0;gap:25px}.story-screen p,.story-screen p:last-child{grid-area:auto;opacity:1;transform:none}.service-card{position:relative;top:auto;transform:none;margin-bottom:12px}.drawing{transform:none}}
 @media(max-width:420px){.poster h1{font-size:10.3vw}.poster-copy{min-width:0}}
+
+/* Keep the guide in the same editorial flow as the image captions. */
+.showcase>h2{margin-bottom:clamp(36px,5vw,80px)}
+.gallery{gap:clamp(28px,3.5vw,64px) 2.4vw}
+.feature:nth-child(even){top:4vw}
+#industry-guide{margin:clamp(64px,8vw,120px) var(--pad) 0;padding:clamp(32px,4vw,64px) 0 0;border-top:1px solid #b9c2e2;border-radius:0;background:transparent}
+.industry{align-items:start;gap:clamp(30px,6vw,100px)}
+.industry-picker{position:sticky;top:100px}
+.industry-picker h3{font-size:clamp(34px,4.2vw,76px);margin:0 0 24px}
+.industry-picker select{background:#f1f4ff;border-color:#b8c2ec;color:var(--blue)}
+.industry article{padding:0;border-radius:0}
+#sectorName{font-size:clamp(32px,4.2vw,76px)}
+#solution{padding-left:0;list-style:none}
+#solution li{padding:12px 0;border-top:1px solid var(--line)}
+#solution li+li{margin:0}
+@media(min-width:721px) and (prefers-reduced-motion:no-preference){
+  .stack>h2{position:sticky;top:78px}
+  .service-card{top:calc(clamp(155px,15vw,235px) + var(--index)*8px)}
+}
+@media(max-width:720px){.industry-picker{position:static}.industry-picker h3{margin-bottom:16px}.industry{gap:30px}}
+@media(prefers-reduced-motion:no-preference){
+  .enquire form:not([hidden]){animation:section-arrival .45s var(--sweep) both}
+  @supports (animation-timeline:view()){
+    .poster{view-timeline-name:--hero;view-timeline-axis:block;overflow:clip}
+    .poster-copy{animation:poster-depart linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
+    @keyframes poster-depart{to{translate:0 12vh;opacity:.2}}
+    .photo{view-timeline-name:--image}
+    .photo img{height:114%;margin-top:-7%;animation:photo-drift linear both;animation-timeline:--image;animation-range:entry 0% exit 100%}
+    @keyframes photo-drift{from{translate:0 -3%}to{translate:0 3%}}
+    .feature strong{animation:caption-rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    @keyframes caption-rise{from{translate:0 8px}to{translate:0 0}}
+    .service-card{animation:card-arrive linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+    @keyframes card-arrive{from{rotate:2deg;scale:.96}to{rotate:0deg;scale:1}}
+  }
+}
