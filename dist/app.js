@@ -7,18 +7,114 @@ const services = [
   ['Business Technology & Automation','Custom software, CRM systems, WhatsApp automation and AI chatbots that route enquiries, follow up with customers and automate repetitive processes.']
 ];
 const industries = [
-  ['Restaurants','Guests discover a dish on social media but struggle to find the menu or reserve a table.','Connect food photography and short reels to a mobile digital menu with a direct booking flow.'],
-  ['Salons','Potential clients need to see the stylist’s work, and returning clients forget to rebook.','Show hair and skin transformations with explicit client consent. Offer online booking and opt-in reminders for the next visit.'],
-  ['Clinics','Patients searching nearby have questions before they feel ready to book.','Improve local search visibility, simplify appointment booking and film clinician-led explainers. Publish recovery stories only with documented consent and a review against applicable privacy and advertising rules.'],
-  ['Real estate','Agents spend time chasing enquiries that do not match a property’s location or budget.','Pair property walkthroughs with location-specific landing pages and route qualified enquiries to the right agent in a CRM.'],
-  ['Jewellery','Buyers cannot see fine details or judge how a piece looks when worn.','Combine macro product photography, try-on films and collection pages with private viewing appointments.'],
-  ['Fashion','Customers hesitate at checkout when sizing, fit and fabric are unclear.','Build size guides and film garments in motion. Use collection-level ads and retarget visitors who explored those pieces.'],
-  ['Hospitality','Guests discover rooms elsewhere and struggle to book directly.','Create room tours, local search pages and a mobile booking path that makes dates and room choices easy to compare.'],
-  ['Education','Prospective students ask the same course questions and lose touch before admissions open.','Build course pages and faculty explainers, then use a CRM to schedule counselling and opt-in admission reminders.'],
-  ['Fitness','Trial enquiries arrive in messages but few prospects schedule their first class.','Connect coach introductions and class reels to a trial booking calendar and follow up after the first visit.'],
-  ['Retail','Nearby shoppers cannot tell what is available before making the trip.','Maintain local listings, photograph seasonal stock and add product enquiry and store pickup options.'],
-  ['Automobile','Test-drive requests and service enquiries get mixed together and follow-ups are missed.','Give each model a booking page and route sales and workshop enquiries into separate CRM queues.'],
-  ['Manufacturing','Purchasing teams need specifications before they can request a useful quote.','Publish searchable technical catalogues and factory walkthroughs, then capture quantities and requirements in a structured quote request.']
+  [
+    "Restaurants",
+    "Guests discover a dish on social media but struggle to find the menu or reserve a table. Weekday tables sit empty while weekend dishes get all the attention. Staff answer the same questions about prices, opening hours and allergens.",
+    [
+      "Build an editable menu with hours and allergen information your kitchen confirms.",
+      "Shoot the dishes you want to sell on quieter days and link each reel to the relevant menu or reservation page.",
+      "Track booking clicks by campaign so the next shoot starts with the dishes guests respond to."
+    ]
+  ],
+  [
+    "Salons",
+    "Potential clients need to see the stylist’s work, and returning clients forget to rebook. A transformation photo rarely tells a new client which service to choose, how long it takes or who did the work.",
+    [
+      "Create stylist and treatment pages with durations, starting prices and booking links.",
+      "Produce hair and skin transformation reels with client permission and identify the service shown.",
+      "Set up opt-in rebooking messages timed to the client’s treatment cycle."
+    ]
+  ],
+  [
+    "Clinics",
+    "Patients searching nearby have questions before they feel ready to book. Patients call reception for directions, preparation instructions and appointment availability.",
+    [
+      "Build location and practitioner pages with accurate hours, accessibility details and booking options.",
+      "Film clinician-reviewed answers to common pre-visit questions. Use recovery content only with documented consent and clinical and compliance review.",
+      "Send appointment confirmations and practical reminders through an approved clinic channel."
+    ]
+  ],
+  [
+    "Real estate",
+    "Agents spend time chasing enquiries that do not match a property’s location or budget. Buyers book viewings before seeing the floor plan or understanding the commute. Sales teams lose track of which units a buyer saw.",
+    [
+      "Publish location pages with floor plans, availability and narrated property tours.",
+      "Ask for budget, preferred area and buying timeline before offering a viewing.",
+      "Assign each enquiry to an agent and log the viewing outcome and next follow-up in the CRM."
+    ]
+  ],
+  [
+    "Jewellery",
+    "Buyers cannot see fine details or judge how a piece looks when worn. A close-up can show the setting but leave buyers unsure of scale, finish or whether a piece can be tried locally.",
+    [
+      "Photograph settings in detail and film pieces on a model to show scale and movement.",
+      "Create collection pages with material, sizing and care details.",
+      "Let visitors request a private viewing with the piece and preferred store already selected."
+    ]
+  ],
+  [
+    "Fashion",
+    "Customers hesitate at checkout when sizing, fit and fabric are unclear. Model shots alone leave shoppers guessing about fabric weight and fit across sizes.",
+    [
+      "Shoot movement clips and pair each product with garment measurements and model sizing.",
+      "Build mobile collection pages with clear variants, stock and returns information.",
+      "Track drop-off from size selection to checkout and test retargeting creative for the affected collection."
+    ]
+  ],
+  [
+    "Hospitality",
+    "Guests discover rooms elsewhere and struggle to book directly. Guests switch between listings to compare beds, amenities and cancellation terms. Booking staff then repeat the same information by phone.",
+    [
+      "Create room-by-room tours and a comparison of beds, amenities and policies.",
+      "Connect each room page to the corresponding availability search.",
+      "Measure the path from a local search or seasonal campaign through to the booking handoff."
+    ]
+  ],
+  [
+    "Education",
+    "Prospective students ask the same course questions and lose touch before admissions open. Students cannot compare eligibility, fees or intakes, while counsellors repeatedly answer questions that could be settled before a call.",
+    [
+      "Build course pages with entry requirements, fees, intake dates and faculty explainers.",
+      "Offer counselling slots from the course page and pass the course choice to admissions.",
+      "Group leads by intake and send opt-in application reminders with the relevant next step."
+    ]
+  ],
+  [
+    "Fitness",
+    "Trial enquiries arrive in messages but few prospects schedule their first class. Prospects worry that a class is too advanced or that the timetable will not fit their routine.",
+    [
+      "Film beginner walkthroughs with coaches and show class intensity and equipment needs.",
+      "Link each class to its live timetable and a trial booking.",
+      "Track trial attendance and follow up with a membership option that fits the classes attended."
+    ]
+  ],
+  [
+    "Retail",
+    "Nearby shoppers cannot tell what is available before making the trip. Shoppers message several branches to ask about a product, then arrive at a store that does not carry it.",
+    [
+      "Maintain branch-specific maps listings, hours and product landing pages.",
+      "Route stock questions to the selected store with the item details attached.",
+      "Offer pickup requests and send confirmation once staff have checked availability."
+    ]
+  ],
+  [
+    "Automobile",
+    "Test-drive requests and service enquiries get mixed together and follow-ups are missed. A buyer comparing variants needs different information from an owner booking routine maintenance, but both often reach the same inbox.",
+    [
+      "Build model pages with variant comparisons, walkaround videos and test-drive requests.",
+      "Collect vehicle and service details in a separate workshop booking flow.",
+      "Assign requests by branch and team, then track attended test drives and completed service bookings."
+    ]
+  ],
+  [
+    "Manufacturing",
+    "Purchasing teams need specifications before they can request a useful quote. Incomplete drawings, quantities and tolerances lead to repeated emails before an estimator can price a job.",
+    [
+      "Publish searchable capability pages with materials, tolerances and downloadable technical sheets.",
+      "Build quote forms that capture quantities, drawings and delivery requirements.",
+      "Route each request to the right estimator and record quote revisions and follow-up dates."
+    ]
+  ]
 ];
 const el = id => document.getElementById(id);
 for (const [title, body] of services) {
@@ -36,7 +132,14 @@ function showIndustry() {
   const [title, problem, solution] = industries[sector.value];
   el('sectorName').textContent = title;
   el('problem').textContent = problem;
-  el('solution').textContent = solution;
+  el('solution').replaceChildren(...solution.map(text => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    return item;
+  }));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el('sectorName').parentElement.animate([{opacity:.65,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'});
+  }
 }
 sector.addEventListener('change', showIndustry);
 showIndustry();
@@ -46,7 +149,25 @@ el('menu').onclick = () => {
   el('menu').setAttribute('aria-expanded','true');
   el('close').focus();
 };
-el('close').onclick = () => dialog.close();
+function dismissMenu() {
+  if (motion.matches) return dialog.close();
+  dialog.classList.add('leaving');
+}
+dialog.addEventListener('animationend', event => {
+  if (event.target === dialog && event.animationName === 'retreat') dialog.close();
+});
+dialog.addEventListener('close', () => dialog.classList.remove('leaving'));
+el('close').onclick = dismissMenu;
+dialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  dismissMenu();
+});
+dialog.querySelectorAll('nav a').forEach((link, index) => {
+  const label = document.createElement('span');
+  label.textContent = link.textContent;
+  link.replaceChildren(label);
+  link.style.setProperty('--order',index);
+});
 dialog.addEventListener('close', () => el('menu').setAttribute('aria-expanded','false'));
 dialog.querySelectorAll('a').forEach(link => link.onclick = () => {
   dialog.close();
@@ -65,6 +186,50 @@ function scrollArt() {
   });
 }
 addEventListener('scroll',scrollArt,{passive:true});
+// Ease discrete wheel input. Touch, keyboard, zoom and nested controls stay native.
+let wheelFrame = 0;
+let destination = 0;
+let previousTime = 0;
+function stopGlide() {
+  cancelAnimationFrame(wheelFrame);
+  wheelFrame = 0;
+}
+function glide(time) {
+  const elapsed = Math.min(64, time - previousTime);
+  previousTime = time;
+  const gap = destination - scrollY;
+  const step = Math.max(1, Math.abs(gap) * (1 - Math.exp(-elapsed / 138)));
+  const next = Math.abs(gap) <= step ? destination : scrollY + Math.sign(gap) * step;
+  window.scrollTo({top:next, behavior:'instant'});
+  wheelFrame = next === destination ? 0 : requestAnimationFrame(glide);
+}
+window.addEventListener('wheel', event => {
+  if (!event.cancelable || event.ctrlKey || event.shiftKey || motion.matches || dialog.open ||
+      Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.target.closest('input,select,textarea,[contenteditable]')) return;
+  event.preventDefault();
+  const unit = [1,16,innerHeight][event.deltaMode] || 1;
+  const origin = wheelFrame ? destination : scrollY;
+  destination = Math.min(document.documentElement.scrollHeight-innerHeight,Math.max(0,origin + event.deltaY*unit));
+  if (!wheelFrame) {
+    previousTime = performance.now();
+    wheelFrame = requestAnimationFrame(glide);
+  }
+},{passive:false});
+for (const type of ['pointerdown','touchstart','keydown','hashchange']) window.addEventListener(type,stopGlide,{passive:true});
+motion.addEventListener('change', () => {
+  stopGlide();
+  if (dialog.classList.contains('leaving')) dialog.close();
+});
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('revealed');
+      observer.unobserve(entry.target);
+    }
+  },{threshold:.12});
+  document.querySelectorAll('.section h2,details,.industry label,.contact form').forEach(node => observer.observe(node));
+}
 document.querySelector('form').onsubmit = event => {
   event.preventDefault();
   const form = event.currentTarget;
