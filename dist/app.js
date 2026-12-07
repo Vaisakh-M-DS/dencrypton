@@ -117,15 +117,33 @@ const industries = [
   ]
 ];
 const el = id => document.getElementById(id);
-for (const [title, body] of services) {
-  const row = document.createElement('details');
-  const summary = document.createElement('summary');
+services.forEach(([title, body], index) => {
+  const row = document.createElement('article');
+  row.className = 'service-card';
+  row.style.setProperty('--index',index);
+  const number = document.createElement('small');
+  number.textContent = String(index+1).padStart(2,'0');
+  const heading = document.createElement('h3');
+  heading.textContent = title;
   const description = document.createElement('p');
-  summary.textContent = title;
   description.textContent = body;
-  row.append(summary, description);
+  row.append(number,heading,description);
   el('serviceRows').append(row);
-}
+  el('need').add(new Option(title));
+});
+const chooser = document.querySelector('.chooser');
+const enquiry = document.querySelector('form');
+el('next').onclick = () => {
+  chooser.hidden = true;
+  enquiry.hidden = false;
+  el('chosen').textContent = el('need').value;
+  enquiry.elements.name.focus();
+};
+el('back').onclick = () => {
+  enquiry.hidden = true;
+  chooser.hidden = false;
+  el('need').focus();
+};
 const sector = el('sector');
 industries.forEach(([title], index) => sector.add(new Option(title, index)));
 function showIndustry() {
@@ -176,16 +194,28 @@ dialog.querySelectorAll('a').forEach(link => link.onclick = () => {
   target.focus({preventScroll:true});
 });
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const art = document.querySelector('.heroart');
-let frame = 0;
-function scrollArt() {
-  if (frame || motion.matches) return;
-  frame = requestAnimationFrame(() => {
-    art.style.setProperty('--shift', Math.min(scrollY,800)*0.09+'px');
-    frame = 0;
-  });
+const story = document.querySelector('.story');
+const screen = story.querySelector('.story-screen');
+const header = document.querySelector('header');
+let storyFrame = 0;
+function paintStory() {
+  const travel = story.offsetHeight - screen.offsetHeight;
+  const progress = Math.min(1,Math.max(0,-story.getBoundingClientRect().top / (travel || 1)));
+  screen.style.setProperty('--progress',progress);
+  screen.style.setProperty('--blend',Math.min(1,Math.max(0,(progress-.38)/.25)));
+  header.classList.toggle('past',scrollY > document.querySelector('.poster').offsetHeight - 70);
+  storyFrame = 0;
 }
-addEventListener('scroll',scrollArt,{passive:true});
+function scheduleStory() {
+  if (!storyFrame) storyFrame = requestAnimationFrame(paintStory);
+}
+addEventListener('scroll',scheduleStory,{passive:true});
+addEventListener('resize',scheduleStory);
+paintStory();
+document.querySelectorAll('.feature').forEach(link => link.addEventListener('click', () => {
+  sector.selectedIndex = industries.findIndex(([name]) => name === link.dataset.sector);
+  showIndustry();
+}));
 // Ease discrete wheel input. Touch, keyboard, zoom and nested controls stay native.
 let wheelFrame = 0;
 let destination = 0;
@@ -228,13 +258,13 @@ if ('IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     }
   },{threshold:.12});
-  document.querySelectorAll('.section h2,details,.industry label,.contact form').forEach(node => observer.observe(node));
+  document.querySelectorAll('.showcase h2,.feature,.industry label').forEach(node => observer.observe(node));
 }
 document.querySelector('form').onsubmit = event => {
   event.preventDefault();
   const form = event.currentTarget;
   const data = new FormData(form);
-  const brief = ['Dencrypton enquiry',data.get('name'),data.get('email'),'',data.get('brief')].join('\n');
+  const brief = ['Dencrypton enquiry',data.get('name'),data.get('email'),el('need').value,'',data.get('brief')].join('\n');
   const url = URL.createObjectURL(new Blob([brief],{type:'text/plain;charset=utf-8'}));
   const download = document.createElement('a');
   download.href = url;
