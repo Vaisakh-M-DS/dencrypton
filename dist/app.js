@@ -194,13 +194,30 @@ dialog.querySelectorAll('a').forEach(link => link.onclick = () => {
   target.focus({preventScroll:true});
 });
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const opening = document.querySelector('.opening');
+if ((!location.hash || location.hash === '#home') && !motion.matches && scrollY === 0) {
+  document.documentElement.classList.add('introducing','opening-hero');
+  const finishOpening = () => document.documentElement.classList.remove('introducing');
+  opening.addEventListener('animationend', event => {
+    if (event.target === opening) finishOpening();
+  });
+  for (const input of ['wheel','touchstart','pointerdown','keydown']) {
+    window.addEventListener(input, finishOpening, {once:true,passive:true});
+  }
+  setTimeout(finishOpening,1600);
+}
 const story = document.querySelector('.story');
 const screen = story.querySelector('.story-screen');
 const header = document.querySelector('header');
 let storyFrame = 0;
 function paintStory() {
+  const rect = story.getBoundingClientRect();
   const travel = story.offsetHeight - screen.offsetHeight;
-  const progress = Math.min(1,Math.max(0,-story.getBoundingClientRect().top / (travel || 1)));
+  const progress = Math.min(1,Math.max(0,-rect.top / (travel || 1)));
+  const drawn = Math.min(1,Math.max(0,(innerHeight - rect.top) / (innerHeight * 1.24)));
+  screen.style.setProperty('--drawn',drawn);
+  screen.style.setProperty('--undrawn',1 - drawn);
+  header.classList.toggle('over-story',!motion.matches && rect.top < 36 && rect.bottom > innerHeight * .9);
   screen.style.setProperty('--progress',progress);
   screen.style.setProperty('--blend',Math.min(1,Math.max(0,(progress-.38)/.25)));
   header.classList.toggle('past',scrollY > document.querySelector('.poster').offsetHeight - 70);

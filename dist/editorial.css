@@ -40,3 +40,31 @@
     @keyframes card-arrive{from{rotate:2deg;scale:.96}to{rotate:0deg;scale:1}}
   }
 }
+
+.opening{display:none}
+.construction{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.construction .guidelines{opacity:.68}
+.construction .wash{opacity:.65}
+.construction .handles{opacity:.76}
+.construction .echo{opacity:.48}
+.story-screen p{max-width:17em;font-weight:400;letter-spacing:-.052em;line-height:1.055}
+@media(prefers-reduced-motion:no-preference){
+  .introducing .opening{display:grid;place-content:center;position:fixed;inset:0;z-index:10;background:#f4f5fb;color:var(--cobalt);pointer-events:none;animation:opening-away .56s cubic-bezier(.72,0,.18,1) .62s both}
+  .opening span{font-size:clamp(52px,9vw,165px);letter-spacing:-.085em;line-height:1.15;animation:opening-type .5s var(--sweep) both}
+  .opening i{display:block;height:2px;background:currentColor;transform-origin:left;animation:opening-rule .59s var(--sweep) both}
+  .opening-hero .poster h1 span b{animation-delay:.72s}
+  .opening-hero .poster h1 span:nth-child(2) b{animation-delay:.81s}
+  .opening-hero .poster h1 span:nth-child(3) b{animation-delay:.9s}
+  @keyframes opening-away{to{clip-path:inset(0 0 100% 0 round 0 0 28px 28px)}from{clip-path:inset(0 round 0)}}
+  @keyframes opening-type{from{opacity:0;transform:translateY(.28em)}}
+  @keyframes opening-rule{from{transform:scaleX(0)}}
+  header.over-story:not(:focus-within){translate:0 calc(-100% - 30px)}
+  header{transition:padding .25s,translate .35s var(--sweep)}
+  .story{height:235svh}
+  .story-screen{top:clamp(8px,1.5vw,24px);height:calc(100svh - clamp(16px,3vw,48px));background:#f0f0f2}
+  .construction .pen{stroke-dasharray:1;stroke-dashoffset:var(--undrawn,0)}
+  .construction .wash{opacity:calc(.65 * var(--drawn,1))}
+  .construction .handles{opacity:clamp(0,calc((var(--drawn,1) - .6)*2),.8)}
+  .construction-form{transform-origin:28% 47%;transform:translateX(calc(var(--progress,0) * -5%)) rotate(calc(var(--progress,0) * -6deg))}
+}
+@media(max-width:640px){.construction{width:145%;left:-17%}.story-screen p{font-size:clamp(28px,7.2vw,44px);max-width:16em}}
