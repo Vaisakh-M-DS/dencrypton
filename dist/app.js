@@ -147,7 +147,10 @@ services.forEach(([title, body], index) => {
     el('serviceInfo').showModal();
   };
   row.append(number,heading,description,more);
-  el('serviceRows').append(row);
+  const marker = document.createElement('div');
+  marker.className = 'service-marker';
+  marker.setAttribute('aria-hidden','true');
+  el('serviceRows').append(marker,row);
   el('need').add(new Option(title));
 });
 const chooser = document.querySelector('.chooser');
@@ -248,6 +251,20 @@ const story = document.querySelector('.story');
 const screen = story.querySelector('.story-screen');
 const header = document.querySelector('header');
 const storyLines = [...screen.querySelectorAll('.story-lines span')];
+const serviceCards = [...document.querySelectorAll('.service-card')];
+const serviceMarkers = [...document.querySelectorAll('.service-marker')];
+function paintServices() {
+  if (motion.matches) return;
+  const positions = serviceMarkers.map(marker => marker.getBoundingClientRect().top);
+  serviceCards.forEach((card,index) => {
+    const pin = parseFloat(getComputedStyle(card).top) || 0;
+    const distance = Math.max(180,innerHeight * .55);
+    const arrival = Math.min(1,Math.max(0,(positions[index]-pin)/distance));
+    const covered = Math.min(1,Math.max(0,1-((positions[index+1] ?? Infinity)-pin)/distance));
+    const tilt = index % 2 ? 1 : -1;
+    card.style.transform = 'rotate('+tilt*(.8+arrival*4)+'deg) scale('+(1-.035*arrival-.045*covered)+')';
+  });
+}
 let storyFrame = 0;
 function paintStory() {
   const rect = story.getBoundingClientRect();
@@ -271,6 +288,7 @@ function paintStory() {
     }
   }
   header.classList.toggle('past',scrollY > document.querySelector('.poster').offsetHeight - 70);
+  paintServices();
   storyFrame = 0;
 }
 function scheduleStory() {
