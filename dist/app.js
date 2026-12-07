@@ -145,9 +145,23 @@ el('back').onclick = () => {
   el('need').focus();
 };
 const sector = el('sector');
-industries.forEach(([title], index) => sector.add(new Option(title, index)));
+const indexButtons = industries.map(([title], index) => {
+  sector.add(new Option(title,index));
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = title;
+  button.addEventListener('click', () => {
+    if (sector.selectedIndex === index) return;
+    sector.selectedIndex = index;
+    showIndustry();
+  });
+  document.querySelector('.atlas-index').append(button);
+  return button;
+});
 function showIndustry() {
   const [title, problem, solution] = industries[sector.value];
+  indexButtons.forEach((button,index) => button.setAttribute('aria-pressed',String(index === sector.selectedIndex)));
+  el('sectorCount').textContent = String(sector.selectedIndex+1).padStart(2,'0') + ' / ' + industries.length;
   el('sectorName').textContent = title;
   el('problem').textContent = problem;
   el('solution').replaceChildren(...solution.map(text => {
@@ -156,7 +170,12 @@ function showIndustry() {
     return item;
   }));
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    el('sectorName').parentElement.animate([{opacity:.65,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'});
+    const sheet = document.querySelector('.atlas-sheet');
+    sheet.getAnimations({subtree:true}).forEach(animation => animation.cancel());
+    [el('sectorName'),el('problem'),...el('solution').children].forEach((item,index) => {
+      item.animate([{clipPath:'inset(0 0 100% 0)',transform:'translateY(9px)'},{clipPath:'inset(0)',transform:'none'}],
+        {duration:350,delay:24*index,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'});
+    });
   }
 }
 sector.addEventListener('change', showIndustry);
@@ -241,11 +260,6 @@ function scheduleStory() {
 addEventListener('scroll',scheduleStory,{passive:true});
 addEventListener('resize',scheduleStory);
 paintStory();
-document.querySelectorAll('.feature').forEach(link => link.addEventListener('click', () => {
-  sector.selectedIndex = industries.findIndex(([name]) => name === link.dataset.sector);
-  showIndustry();
-  sector.focus({preventScroll:true});
-}));
 // Ease discrete wheel input. Touch, keyboard, zoom and nested controls stay native.
 let wheelFrame = 0;
 let destination = 0;
@@ -293,7 +307,7 @@ if ('IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     }
   },{threshold:.12});
-  document.querySelectorAll('.showcase h2,.feature,.industry-picker,.stack h2,.enquire h2,.chooser,footer nav').forEach(node => observer.observe(node));
+  document.querySelectorAll('.atlas-head,.stack h2,.enquire h2,.chooser,footer nav').forEach(node => observer.observe(node));
 }
 document.querySelector('form').onsubmit = event => {
   event.preventDefault();

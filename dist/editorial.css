@@ -81,3 +81,23 @@
 }
 @media(max-width:720px){.story-screen .story-lines{font-size:clamp(19px,5.7vw,40px)}}
 @media(prefers-reduced-motion:reduce){.story-lines span{visibility:visible!important}}
+
+.sector-atlas{padding:clamp(56px,7vw,110px) var(--pad);color:var(--ink)}
+.sector-atlas #industry-guide{margin:0;padding:0;border:0}
+.atlas-head{display:flex;align-items:end;justify-content:space-between;gap:20px;padding-bottom:32px;border-bottom:1px solid #bfc7dd}
+.atlas-head h2{margin:0;font-size:clamp(56px,9vw,148px);letter-spacing:-.085em}
+.atlas-head h2 span{color:var(--cobalt)}
+.atlas-head p{font-size:17px;line-height:1.4;max-width:250px}
+.atlas-layout{display:grid;grid-template-columns:minmax(180px,.63fr) 1.4fr;gap:clamp(24px,5vw,90px);margin-top:30px;align-items:start}
+.atlas-index{display:grid;gap:2px}
+.atlas-index button{background:transparent;border-radius:9px;text-align:left;padding:10px 16px;font-size:clamp(16px,1.4vw,22px);letter-spacing:-.035em}
+.atlas-index button:hover{background:#eef1ff}
+.atlas-index button[aria-pressed=true]{background:var(--cobalt);color:white}
+.atlas-mobile{display:none}
+.atlas-sheet{background:#eff2ff;border-radius:22px;padding:clamp(24px,3.8vw,65px);border-top:4px solid var(--cobalt)}
+.atlas-count{font:14px ui-monospace,monospace;color:var(--blue);margin-bottom:22px}
+.atlas-sheet #sectorName{font-size:clamp(37px,5vw,82px);line-height:1;overflow-wrap:anywhere}
+.atlas-sheet h4{margin:26px 0 6px;color:var(--blue)}
+.atlas-sheet #solution{list-style:decimal-leading-zero;padding-left:2em}
+.atlas-sheet #solution li{padding-left:6px}.atlas-sheet #solution li::marker{font:14px ui-monospace,monospace}
+@media(max-width:720px){.atlas-head{display:block}.atlas-head p{margin-top:18px}.atlas-layout{grid-template-columns:minmax(0,1fr);gap:18px}.atlas-index{display:none}.atlas-mobile{display:grid}.atlas-sheet{padding:23px 18px}.sector-atlas{padding-inline:8px}}
