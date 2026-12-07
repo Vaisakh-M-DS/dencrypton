@@ -117,6 +117,15 @@ const industries = [
   ]
 ];
 const el = id => document.getElementById(id);
+const serviceNotes = [
+  ['We map the journey from a first visit to a purchase or enquiry, then build the pages around the decisions customers need to make.', 'A responsive site, tested forms or checkout, search-friendly page structure and a walkthrough of how to update your content.'],
+  ['We check crawlability, local listings and search intent to find where customers lose track of your business.', 'A prioritised technical fix list, keyword-to-page map and content plan, with reporting on search visits and enquiries.'],
+  ['We connect each audience and ad message to a specific landing page and define the conversion before campaigns launch.', 'Campaign setup, creative tests and a reporting view that connects spend to qualified leads or sales.'],
+  ['We plan recurring stories around your products, customers and team, then choose formats suited to each channel.', 'A publishing calendar, designed posts and reels, community reply guidance and a review of audience response.'],
+  ['We agree the audience and intended use before scripting, storyboarding and planning the shoot or AI production.', 'Edited master assets, channel-specific cuts, captions and product images prepared for your website and campaigns.'],
+  ['We trace a real enquiry through your team, identify repeated manual steps and design the handoffs before automating them.', 'A configured workflow with CRM fields, message triggers, exception handling and a handover for the people operating it.']
+];
+el('dismissInfo').onclick = () => el('serviceInfo').close();
 services.forEach(([title, body], index) => {
   const row = document.createElement('article');
   row.className = 'service-card';
@@ -127,7 +136,17 @@ services.forEach(([title, body], index) => {
   heading.textContent = title;
   const description = document.createElement('p');
   description.textContent = body;
-  row.append(number,heading,description);
+  const more = document.createElement('button');
+  more.className = 'service-more';
+  more.textContent = 'More information';
+  more.setAttribute('aria-label','More information about '+title);
+  more.onclick = () => {
+    el('infoTitle').textContent = title;
+    el('infoApproach').textContent = serviceNotes[index][0];
+    el('infoDelivery').textContent = serviceNotes[index][1];
+    el('serviceInfo').showModal();
+  };
+  row.append(number,heading,description,more);
   el('serviceRows').append(row);
   el('need').add(new Option(title));
 });
@@ -281,7 +300,7 @@ function glide(time) {
   wheelFrame = position === destination ? 0 : requestAnimationFrame(glide);
 }
 window.addEventListener('wheel', event => {
-  if (!event.cancelable || event.ctrlKey || event.shiftKey || motion.matches || dialog.open ||
+  if (!event.cancelable || event.ctrlKey || event.shiftKey || motion.matches || dialog.open || el('serviceInfo').open ||
       Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.target.closest('input,select,textarea,[contenteditable]')) return;
   event.preventDefault();
   const unit = [1,16,innerHeight][event.deltaMode] || 1;
