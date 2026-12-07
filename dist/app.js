@@ -209,6 +209,7 @@ if ((!location.hash || location.hash === '#home') && !motion.matches && scrollY 
 const story = document.querySelector('.story');
 const screen = story.querySelector('.story-screen');
 const header = document.querySelector('header');
+const storyLines = [...screen.querySelectorAll('.story-lines span')];
 let storyFrame = 0;
 function paintStory() {
   const rect = story.getBoundingClientRect();
@@ -220,6 +221,17 @@ function paintStory() {
   header.classList.toggle('over-story',!motion.matches && rect.top < 36 && rect.bottom > innerHeight * .9);
   screen.style.setProperty('--progress',progress);
   screen.style.setProperty('--blend',Math.min(1,Math.max(0,(progress-.38)/.25)));
+  if (!motion.matches) {
+    for (const [index,line] of storyLines.entries()) {
+      const incoming = index >= storyLines.length / 2;
+      const order = index % (storyLines.length / 2);
+      const phase = Math.min(1,Math.max(0,(progress - .31 - order * .039) / .15));
+      const eased = phase * phase * (3 - 2 * phase);
+      const turn = incoming ? 1 - eased : -eased;
+      line.style.setProperty('--turn',turn);
+      line.style.visibility = Math.abs(turn) === 1 ? 'hidden' : 'visible';
+    }
+  }
   header.classList.toggle('past',scrollY > document.querySelector('.poster').offsetHeight - 70);
   storyFrame = 0;
 }
