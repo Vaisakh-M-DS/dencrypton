@@ -125,7 +125,6 @@ const serviceNotes = [
   ['We agree the audience and intended use before scripting, storyboarding and planning the shoot or AI production.', 'Edited master assets, channel-specific cuts, captions and product images prepared for your website and campaigns.'],
   ['We trace a real enquiry through your team, identify repeated manual steps and design the handoffs before automating them.', 'A configured workflow with CRM fields, message triggers, exception handling and a handover for the people operating it.']
 ];
-el('dismissInfo').onclick = () => el('serviceInfo').close();
 services.forEach(([title, body], index) => {
   const row = document.createElement('article');
   row.className = 'service-card';
@@ -136,36 +135,18 @@ services.forEach(([title, body], index) => {
   heading.textContent = title;
   const description = document.createElement('p');
   description.textContent = body;
-  const more = document.createElement('button');
+  const more = document.createElement('a');
   more.className = 'service-more';
   more.textContent = 'More information';
   more.setAttribute('aria-label','More information about '+title);
-  more.onclick = () => {
-    el('infoTitle').textContent = title;
-    el('infoApproach').textContent = serviceNotes[index][0];
-    el('infoDelivery').textContent = serviceNotes[index][1];
-    el('serviceInfo').showModal();
-  };
+  more.href = ["website-development.html", "seo.html", "performance-marketing.html", "smm.html", "creative-video-production.html", "business-technology-automation.html"][index];
   row.append(number,heading,description,more);
   const marker = document.createElement('div');
   marker.className = 'service-marker';
   marker.setAttribute('aria-hidden','true');
   el('serviceRows').append(marker,row);
-  el('need').add(new Option(title));
+
 });
-const chooser = document.querySelector('.chooser');
-const enquiry = document.querySelector('form');
-el('next').onclick = () => {
-  chooser.hidden = true;
-  enquiry.hidden = false;
-  el('chosen').textContent = el('need').value;
-  enquiry.elements.name.focus();
-};
-el('back').onclick = () => {
-  enquiry.hidden = true;
-  chooser.hidden = false;
-  el('need').focus();
-};
 const sector = el('sector');
 const indexButtons = industries.map(([title], index) => {
   sector.add(new Option(title,index));
@@ -230,6 +211,7 @@ dialog.querySelectorAll('nav a').forEach((link, index) => {
 dialog.addEventListener('close', () => el('menu').setAttribute('aria-expanded','false'));
 dialog.querySelectorAll('a').forEach(link => link.onclick = () => {
   dialog.close();
+  if (!link.hash) return;
   const target = document.querySelector(link.hash);
   target.tabIndex = -1;
   target.focus({preventScroll:true});
@@ -318,7 +300,7 @@ function glide(time) {
   wheelFrame = position === destination ? 0 : requestAnimationFrame(glide);
 }
 window.addEventListener('wheel', event => {
-  if (!event.cancelable || event.ctrlKey || event.shiftKey || motion.matches || dialog.open || el('serviceInfo').open ||
+  if (!event.cancelable || event.ctrlKey || event.shiftKey || motion.matches || dialog.open ||
       Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.target.closest('input,select,textarea,[contenteditable]')) return;
   event.preventDefault();
   const unit = [1,16,innerHeight][event.deltaMode] || 1;
@@ -346,16 +328,3 @@ if ('IntersectionObserver' in window) {
   },{threshold:.12});
   document.querySelectorAll('.atlas-head,.stack h2,.enquire h2,.chooser,footer nav').forEach(node => observer.observe(node));
 }
-document.querySelector('form').onsubmit = event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const data = new FormData(form);
-  const brief = ['Dencrypton enquiry',data.get('name'),data.get('email'),el('need').value,'',data.get('brief')].join('\n');
-  const url = URL.createObjectURL(new Blob([brief],{type:'text/plain;charset=utf-8'}));
-  const download = document.createElement('a');
-  download.href = url;
-  download.download = 'dencrypton-enquiry.txt';
-  download.click();
-  setTimeout(() => URL.revokeObjectURL(url),1000);
-  form.querySelector('[role=status]').textContent = 'Your brief is ready to save. No enquiry has been sent.';
-};
