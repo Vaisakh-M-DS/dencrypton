@@ -2,7 +2,7 @@ const enquiryNames=["Website Development", "SEO", "Performance Marketing", "SMM"
 const enquiryRoutes=["website-development.html", "seo.html", "performance-marketing.html", "smm.html", "creative-video-production.html", "business-technology-automation.html"];
 {
 const chooser=document.querySelector('.chooser'), form=document.querySelector('form');
-let choice=Math.max(0,enquiryRoutes.indexOf(location.pathname.split('/').pop()));
+let choice=Math.max(0,enquiryRoutes.indexOf(location.pathname.split('/').pop().replace(/(?:\.html)?$/,'.html')));
 const buttons=[];
 const labels=['Websites','SEO','Paid ads','Social media','Film & photography','Automation'];
 for(const indices of [[0,1,2],[3,4,5]]){
