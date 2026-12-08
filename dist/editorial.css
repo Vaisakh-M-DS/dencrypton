@@ -372,3 +372,10 @@ footer .foot-top,footer small {align-self:end;margin-top:3vw}
   .poster-copy p {position:absolute;bottom:calc(4% + 2vw + 22px);right:var(--pad);margin:0;width:28%}
 }
 @media(max-width:720px){.wallgrid{width:850px;height:max(106%,760px);gap:14px;padding:80px 35px 45px}.wallgrid button:nth-child(n){width:134px}}
+@media(prefers-reduced-motion:no-preference){
+  .innerpage main>section:first-child{animation:page-arrival .55s var(--sweep) both}
+  @keyframes page-arrival{from{opacity:.25;translate:0 22px}}
+  @supports(animation-timeline:view()){
+    .featured-sector,.contact-options,.industrywall article:not([hidden]){animation:section-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+  }
+}
