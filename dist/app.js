@@ -328,3 +328,79 @@ if ('IntersectionObserver' in window) {
   },{threshold:.12});
   document.querySelectorAll('.atlas-head,.stack h2,.enquire h2,.chooser,footer nav').forEach(node => observer.observe(node));
 }
+
+// Drop the wordmark discs onto the hero's baseline and let pointer movement scatter them.
+{
+  const hero = document.querySelector('.poster');
+  const discs = [...hero.querySelectorAll('.tokens i')];
+  const layer = hero.querySelector('.tokens');
+  let bodies = [], radius, floor, frame, last = 0, visible = true;
+  function resetDiscs() {
+    cancelAnimationFrame(frame);
+    if (motion.matches) { layer.classList.remove('live'); return; }
+    layer.classList.add('live');
+    radius = discs[0].offsetWidth / 2;
+    floor = hero.querySelector('.poster-foot').offsetTop - radius;
+    bodies = discs.map((el,i) => ({
+      el, x:hero.clientWidth*(.42 + i*.045), y:-radius*(i*1.7+2),
+      vx:(i%3-1)*35, vy:0, angle:i*33, spin:(i%2?1:-1)*80
+    }));
+    last = 0;
+    wake();
+  }
+  function wake() {
+    cancelAnimationFrame(frame);
+    if (visible && !motion.matches) frame = requestAnimationFrame(tick);
+  }
+  function tick(time) {
+    const dt = Math.min(.024,(time-last)/1000 || .016);
+    last = time;
+    let moving = false;
+    for (const b of bodies) {
+      b.vy += 1450*dt;
+      b.x += b.vx*dt; b.y += b.vy*dt;
+      if (b.y >= floor) {
+        b.y = floor;
+        b.vy = Math.abs(b.vy)>65 ? -b.vy*.43 : 0;
+        b.vx *= .975; b.spin *= .95;
+      }
+      if (b.x<radius || b.x>hero.clientWidth-radius) {
+        b.vx *= -.62;
+        b.x = Math.max(radius,Math.min(hero.clientWidth-radius,b.x));
+      }
+      b.angle += (b.spin+b.vx*.4)*dt;
+    }
+    for (let i=0;i<bodies.length;i++) {
+      const a=bodies[i];
+      for (const b of bodies.slice(i+1)) {
+        const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;
+        const overlap=2*radius-d;
+        if (overlap<=0) continue;
+        const nx=dx/d,ny=dy/d;
+        a.x-=nx*overlap*.5; b.x+=nx*overlap*.5;
+        a.y=Math.min(floor,a.y-ny*overlap*.5); b.y=Math.min(floor,b.y+ny*overlap*.5);
+        const impact=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
+        if (impact>0) {a.vx-=impact*.65*nx;b.vx+=impact*.65*nx;a.vy-=impact*.65*ny;b.vy+=impact*.65*ny;}
+      }
+    }
+    for (const b of bodies) {
+      b.el.style.transform='translate('+ (b.x-radius)+'px,'+(b.y-radius)+'px) rotate('+b.angle+'deg)';
+      moving ||= Math.abs(b.vx)+Math.abs(b.vy)>2 || b.y<floor-2;
+    }
+    if (moving && visible) frame=requestAnimationFrame(tick);
+  }
+  hero.addEventListener('pointermove',event=>{
+    const rect=hero.getBoundingClientRect();
+    let touched=false;
+    for (const b of bodies) {
+      const dx=b.x-(event.clientX-rect.left),dy=b.y-(event.clientY-rect.top);
+      if (Math.hypot(dx,dy)<radius*1.65) {
+        b.vx=dx*7; b.vy=-Math.max(180,radius*8); b.spin=b.vx; touched=true;
+      }
+    }
+    if(touched) wake();
+  });
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake();}).observe(hero);
+  new ResizeObserver(resetDiscs).observe(hero);
+  motion.addEventListener('change',resetDiscs);
+}
