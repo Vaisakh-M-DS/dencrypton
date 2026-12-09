@@ -379,3 +379,86 @@ footer .foot-top,footer small {align-self:end;margin-top:3vw}
     .featured-sector,.contact-options,.industrywall article:not([hidden]){animation:section-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
   }
 }
+
+.mobile-service {display:none}
+@media (max-width:720px) {
+  header, .innerpage header, .innerpage header.raised, header.past {padding:6px 8px}
+  header .brand {font-size:clamp(25px,7vw,34px)}
+  header .talk, #menu, #close {display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+  header.over-story:not(:focus-within), .innerpage header.slide-away:not(:focus-within) {translate:none}
+  header.over-story {background:white;color:var(--ink);border-radius:14px}
+  #navigation {overflow-y:auto;overscroll-behavior:contain}
+  #navigation nav {width:100%;padding-block:16px}
+  #navigation nav a {grid-template-columns:32px 1fr;min-height:clamp(48px,11svh,80px)}
+  .menu-stroke {display:none}
+  .story {height:auto}
+  .story-screen {position:relative;top:auto;height:auto;min-height:0;padding:54px 12px;gap:24px}
+  .story-screen .story-lines {grid-area:auto}
+  .story-lines span {transform:none;visibility:visible!important}
+  #services .service-card {position:relative;top:auto;transform:none!important;margin:0 0 16px}
+  .service-card + .service-marker {margin:0}
+  #serviceRows {padding-bottom:0}
+  #serviceRows::after {display:none}
+  .enquire .pillrows {display:none}
+  .mobile-service {display:grid;max-width:100%;gap:8px}
+  .mobile-service select {min-width:0;font-size:16px;color:var(--ink)}
+  .enquire #next,.switchrail button,.view-tools button {min-height:44px}
+  .as-index .industry-viewport {height:auto}
+  .as-index .industry-scene {height:auto}
+  .as-index .view-tools {bottom:12px}
+}
+@media (max-width:420px) {
+  .workcards {grid-template-columns:minmax(0,1fr)}
+  .workcards article:nth-child(n) {transform:none;min-height:160px}
+}
+
+/* Keep navigation in the page flow and content visible on phones. */
+@media (max-width:720px) {
+  header, .innerpage header, .innerpage header.raised, header.past,
+  body:has(.industry-scene) header:not(.raised), body:has(.switchstage) header:not(.raised) {
+    position:sticky;
+    inset:0 auto auto;
+    z-index:9;
+    gap:8px;
+    padding:6px 10px;
+    margin-bottom:8px;
+    border:1px solid #dedee3;
+    border-radius:14px;
+    background:white;
+    color:var(--ink);
+    pointer-events:auto;
+    transition:none;
+  }
+  header .brand {font-size:clamp(22px,6vw,34px);white-space:nowrap}
+  header .talk, header #menu, .innerpage header #menu {font-size:14px;padding:0 12px}
+  header .talk {background:#f1f1f3;color:var(--ink)}
+  #menu i {display:none}
+  #navigation {inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);height:calc(100dvh - 16px)}
+  #navigation[open], #navigation[open] nav a span {animation:none}
+  #navigation .menuhead {gap:12px}
+  #navigation .menuhead .brand {font-size:clamp(23px,7vw,34px)}
+  #navigation .menu-contact {display:none}
+  #navigation nav a {min-height:54px}
+  #navigation .menu-base {padding-block:12px}
+  .poster {height:auto;min-height:0;padding:clamp(22px,6vw,40px);display:grid;gap:28px}
+  .poster-copy, .poster-foot {animation:none}
+  .poster h1 {font-size:clamp(30px,8.3vw,60px);line-height:1}
+  .poster h1 span, .poster h1 b {display:inline;animation:none}
+  .poster-copy p {width:auto;max-width:40ch;margin:20px 0 0;font-size:16px}
+  .poster-foot {position:relative;inset:auto;flex-wrap:wrap}
+  .poster .tokens {display:none}
+  .story-screen {padding:36px 16px}
+  .workcards {gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workcards article:nth-child(n) {width:auto;min-height:0;padding:20px;margin:0;opacity:1;transform:none;rotate:none;translate:none}
+  #services .service-card {animation:none;min-height:0}
+  .detailintro {padding-top:35px}
+  .detailintro p {max-width:100%}
+  input, select, textarea {font-size:16px}
+  .service-more, .poster-foot a {min-height:44px;align-content:center}
+}
+@media (max-width:420px) {
+  .workcards, .contact-options {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:350px) {
+  header .talk {display:none}
+}

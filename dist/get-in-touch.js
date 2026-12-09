@@ -41,7 +41,11 @@ function draw(){
 prev.onclick=()=>{view.setMonth(view.getMonth()-1);draw();};
 nextMonth.onclick=()=>{view.setMonth(view.getMonth()+1);draw();};
 draw();renderTimes();
-if(document.referrer && new URL(document.referrer).origin===location.origin)closeTouch.href=document.referrer;
+if (document.referrer) {
+  const previous = new URL(document.referrer);
+  const contactPage = /\/(contact|get-in-touch)(\.html)?\/?$/.test(previous.pathname);
+  if (previous.origin === location.origin && !contactPage) closeTouch.href = previous.href;
+}
 document.querySelector('form').onsubmit=event=>{
   event.preventDefault();
   const data=new FormData(event.currentTarget);

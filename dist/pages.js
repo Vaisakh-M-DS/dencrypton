@@ -1,7 +1,3 @@
-const menuButton=document.getElementById('menu'),overlay=document.getElementById('navigation');
-menuButton.onclick=()=>{overlay.showModal();menuButton.setAttribute('aria-expanded','true');document.getElementById('close').focus();};
-document.getElementById('close').onclick=()=>overlay.close();
-overlay.onclose=()=>menuButton.setAttribute('aria-expanded','false');
 document.querySelectorAll('[data-switch]').forEach(group=>{
  const controls=[...group.querySelectorAll('[data-choice]')];
  controls.forEach((control,index)=>control.onclick=()=>{
@@ -16,7 +12,7 @@ document.querySelectorAll('[data-switch]').forEach(group=>{
 });
 
 const stageArea=document.querySelector('.stageboard');
-if(stageArea && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+if(stageArea && matchMedia('(min-width:721px) and (prefers-reduced-motion: no-preference)').matches){
   const stages=[...stageArea.querySelectorAll('[data-choice]')];
   let cycle;
   let visible=false;
@@ -112,8 +108,12 @@ if (gallery) {
     gallery.querySelectorAll('[data-view]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
     viewport.scrollTo({left:0,top:0,behavior:'instant'});
   });
-  viewport.scrollLeft = (viewport.scrollWidth-viewport.clientWidth)*.28;
-  viewport.scrollTop = (viewport.scrollHeight-viewport.clientHeight)*.30;
+  if (matchMedia('(max-width:720px)').matches) {
+    gallery.querySelector('[data-view="index"]').click();
+  } else {
+    viewport.scrollLeft = (viewport.scrollWidth-viewport.clientWidth)*.28;
+    viewport.scrollTop = (viewport.scrollHeight-viewport.clientHeight)*.30;
+  }
   let drag, moved = false;
   viewport.addEventListener('pointerdown',e=>{
     moved = false;

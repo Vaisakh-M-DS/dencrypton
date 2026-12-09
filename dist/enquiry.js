@@ -13,8 +13,17 @@
   const form = document.querySelector('.enquire form');
   const rows = [];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobileLabel = document.createElement('label');
+  mobileLabel.className = 'mobile-service';
+  mobileLabel.textContent = 'Choose a service';
+  const mobileSelect = document.createElement('select');
+  services.forEach((service, index) => mobileSelect.add(new Option(service[2], index)));
+  mobileLabel.append(mobileSelect);
+  chooser.querySelector('.pillrows').before(mobileLabel);
+  mobileSelect.onchange = () => selectService(mobileSelect.selectedIndex, false);
   function selectService(index, animate) {
     selected = index;
+    mobileSelect.selectedIndex = index;
     for (const row of rows) {
       const buttons = Array.from(row.children);
       for (const button of buttons) {
@@ -56,7 +65,8 @@
   document.getElementById('back').onclick = () => {
     form.hidden = true;
     chooser.hidden = false;
-    rows[0].querySelector('[aria-pressed=true][tabindex="0"]').focus({preventScroll:true});
+    if (mobileSelect.offsetWidth) mobileSelect.focus({preventScroll:true});
+    else rows[0].querySelector('[aria-pressed=true][tabindex="0"]').focus({preventScroll:true});
     selectService(selected, false);
   };
   form.onsubmit = event => {

@@ -184,41 +184,9 @@ function showIndustry() {
 sector.addEventListener('change', showIndustry);
 showIndustry();
 const dialog = el('navigation');
-el('menu').onclick = () => {
-  dialog.showModal();
-  el('menu').setAttribute('aria-expanded','true');
-  el('close').focus();
-};
-function dismissMenu() {
-  if (motion.matches) return dialog.close();
-  dialog.classList.add('leaving');
-}
-dialog.addEventListener('animationend', event => {
-  if (event.target === dialog && event.animationName === 'retreat') dialog.close();
-});
-dialog.addEventListener('close', () => dialog.classList.remove('leaving'));
-el('close').onclick = dismissMenu;
-dialog.addEventListener('cancel', event => {
-  event.preventDefault();
-  dismissMenu();
-});
-dialog.querySelectorAll('nav a').forEach((link, index) => {
-  const label = document.createElement('span');
-  label.textContent = link.textContent;
-  link.replaceChildren(label);
-  link.style.setProperty('--order',index);
-});
-dialog.addEventListener('close', () => el('menu').setAttribute('aria-expanded','false'));
-dialog.querySelectorAll('a').forEach(link => link.onclick = () => {
-  dialog.close();
-  if (!link.hash) return;
-  const target = document.querySelector(link.hash);
-  target.tabIndex = -1;
-  target.focus({preventScroll:true});
-});
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const opening = document.querySelector('.opening');
-if ((!location.hash || location.hash === '#home') && !motion.matches && scrollY === 0) {
+if ((!location.hash || location.hash === '#home') && !motion.matches && matchMedia('(min-width:721px)').matches && scrollY === 0) {
   document.documentElement.classList.add('introducing','opening-hero');
   const finishOpening = () => document.documentElement.classList.remove('introducing');
   opening.addEventListener('animationend', event => {
@@ -229,6 +197,7 @@ if ((!location.hash || location.hash === '#home') && !motion.matches && scrollY 
   }
   setTimeout(finishOpening,1600);
 }
+const compactLayout = matchMedia('(max-width:720px)');
 const story = document.querySelector('.story');
 const screen = story.querySelector('.story-screen');
 const header = document.querySelector('header');
@@ -236,7 +205,7 @@ const storyLines = [...screen.querySelectorAll('.story-lines span')];
 const serviceCards = [...document.querySelectorAll('.service-card')];
 const serviceMarkers = [...document.querySelectorAll('.service-marker')];
 function paintServices() {
-  if (motion.matches) return;
+  if (motion.matches || compactLayout.matches) return;
   const positions = serviceMarkers.map(marker => marker.getBoundingClientRect().top);
   serviceCards.forEach((card,index) => {
     const pin = parseFloat(getComputedStyle(card).top) || 0;
@@ -258,7 +227,7 @@ function paintStory() {
   header.classList.toggle('over-story',!motion.matches && rect.top < 36 && rect.bottom > innerHeight * .9);
   screen.style.setProperty('--progress',progress);
   screen.style.setProperty('--blend',Math.min(1,Math.max(0,(progress-.38)/.25)));
-  if (!motion.matches) {
+  if (!motion.matches && !compactLayout.matches) {
     for (const [index,line] of storyLines.entries()) {
       const incoming = index >= storyLines.length / 2;
       const order = index % (storyLines.length / 2);
@@ -314,10 +283,7 @@ window.addEventListener('wheel', event => {
   }
 },{passive:false});
 for (const type of ['pointerdown','touchstart','keydown','hashchange']) window.addEventListener(type,stopGlide,{passive:true});
-motion.addEventListener('change', () => {
-  stopGlide();
-  if (dialog.classList.contains('leaving')) dialog.close();
-});
+motion.addEventListener('change', stopGlide);
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -337,7 +303,7 @@ if ('IntersectionObserver' in window) {
   let bodies = [], radius, floor, frame, last = 0, visible = true;
   function resetDiscs() {
     cancelAnimationFrame(frame);
-    if (motion.matches) { layer.classList.remove('live'); return; }
+    if (motion.matches || compactLayout.matches) { layer.classList.remove('live'); return; }
     layer.classList.add('live');
     radius = discs[0].offsetWidth / 2;
     floor = hero.querySelector('.poster-foot').offsetTop - radius;
