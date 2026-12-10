@@ -7,114 +7,162 @@ const services = [
   ['Business Technology & Automation','Custom software, CRM systems, WhatsApp automation and AI chatbots that route enquiries, follow up with customers and automate repetitive processes.']
 ];
 const industries = [
-  [
-    "Restaurants",
-    "Guests discover a dish on social media but struggle to find the menu or reserve a table. Weekday tables sit empty while weekend dishes get all the attention. Staff answer the same questions about prices, opening hours and allergens.",
-    [
-      "Build an editable menu with hours and allergen information your kitchen confirms.",
-      "Shoot the dishes you want to sell on quieter days and link each reel to the relevant menu or reservation page.",
-      "Track booking clicks by campaign so the next shoot starts with the dishes guests respond to."
+  {
+    name: 'Restaurants',
+    headline: 'Turn menu discovery into a table booking.',
+    intro: 'Give diners a clear path from the dish that caught their eye to a confirmed reservation.',
+    photo: ['restaurants.jpg', 'A tabletop spread of restaurant dishes'],
+    challenge: 'Guests find dishes on social media but struggle to see the menu or reserve. Weekday tables sit empty, and staff field the same questions about hours, prices and allergens.',
+    solutions: [
+      ['Online menus & reservations', 'Publish editable menus, kitchen-confirmed allergen information and booking links that are easy to use on a phone.'],
+      ['Food photography & reels', 'Showcase dishes worth visiting for, with each post linking to the relevant menu or reservation page.'],
+      ['Local search & weekday campaigns', 'Keep maps listings accurate and promote specific weekday offers to nearby diners.'],
+      ['Reservation tracking', 'Measure booking clicks by channel to see which dishes and campaigns bring guests in.']
     ]
-  ],
-  [
-    "Salons",
-    "Potential clients need to see the stylist’s work, and returning clients forget to rebook. A transformation photo rarely tells a new client which service to choose, how long it takes or who did the work.",
-    [
-      "Create stylist and treatment pages with durations, starting prices and booking links.",
-      "Produce hair and skin transformation reels with client permission and identify the service shown.",
-      "Set up opt-in rebooking messages timed to the client’s treatment cycle."
+  },
+  {
+    name: 'Salons',
+    headline: 'Turn great work into repeat bookings.',
+    intro: 'Help clients choose the right stylist and treatment, then make it easy to book again.',
+    photo: ['salons.jpg', 'Styling chairs and mirrors in a salon'],
+    challenge: 'Transformation photos draw interest, but new clients often cannot tell which service they need, what it costs or who did the work. Returning clients forget when to rebook.',
+    solutions: [
+      ['Stylist & treatment pages', 'Show portfolios, service duration, starting prices and a booking link for the right stylist.'],
+      ['Transformation reels', 'With client permission, show the result and explain what was done and who it suits.'],
+      ['Local salon discovery', 'Keep hours, service categories and directions accurate wherever nearby clients search.'],
+      ['Rebooking reminders', 'Send opt-in reminders timed to the treatment cycle so clients can book their next visit.']
     ]
-  ],
-  [
-    "Clinics",
-    "Patients searching nearby have questions before they feel ready to book. Patients call reception for directions, preparation instructions and appointment availability.",
-    [
-      "Build location and practitioner pages with accurate hours, accessibility details and booking options.",
-      "Film clinician-reviewed answers to common pre-visit questions. Use recovery content only with documented consent and clinical and compliance review.",
-      "Send appointment confirmations and practical reminders through an approved clinic channel."
+  },
+  {
+    name: 'Clinics',
+    headline: 'Help patients find the right appointment.',
+    intro: 'Make it easier to compare locations, see who provides care and understand what happens before a visit.',
+    photo: ['clinics.webp', 'A clinician speaking with a patient in a consultation room'],
+    challenge: 'Patients call reception to check practitioner availability, directions and what to bring. Unclear next steps can delay bookings and generate repeat calls.',
+    solutions: [
+      ['Location & practitioner pages', 'Publish accurate hours, accessibility details and appointment options by location and practitioner.'],
+      ['Clinician-reviewed explainers', 'Answer common pre-visit questions in short, plain-language articles or videos.'],
+      ['Appointment routing', 'Guide patients to the appropriate appointment type or reception team through the clinic’s approved channels.'],
+      ['Confirmations & reminders', 'Share practical visit details through an approved channel to reduce avoidable missed appointments.']
     ]
-  ],
-  [
-    "Real estate",
-    "Agents spend time chasing enquiries that do not match a property’s location or budget. Buyers book viewings before seeing the floor plan or understanding the commute. Sales teams lose track of which units a buyer saw.",
-    [
-      "Publish location pages with floor plans, availability and narrated property tours.",
-      "Ask for budget, preferred area and buying timeline before offering a viewing.",
-      "Assign each enquiry to an agent and log the viewing outcome and next follow-up in the CRM."
+  },
+  {
+    name: 'Real estate',
+    headline: 'Turn property browsing into better viewings.',
+    intro: 'Give serious buyers the information they need to shortlist a property and request a viewing.',
+    photo: ['real-estate.webp', 'A contemporary residential development with a landscaped entrance'],
+    challenge: 'Agents chase leads outside the right budget or area. Buyers arrive without seeing the floor plan or understanding the commute, and viewing outcomes get lost across inboxes.',
+    solutions: [
+      ['Property & neighbourhood pages', 'Put floor plans, unit availability and information about the area in one place.'],
+      ['Property walkthroughs', 'Use narrated tours and room-by-room photography to help buyers shortlist before they visit.'],
+      ['Viewing qualification', 'Capture budget, location and timeline before offering an appointment.'],
+      ['Lead assignment & follow-up', 'Assign enquiries to an agent and log viewings, outcomes and the next follow-up in the CRM.']
     ]
-  ],
-  [
-    "Jewellery",
-    "Buyers cannot see fine details or judge how a piece looks when worn. A close-up can show the setting but leave buyers unsure of scale, finish or whether a piece can be tried locally.",
-    [
-      "Photograph settings in detail and film pieces on a model to show scale and movement.",
-      "Create collection pages with material, sizing and care details.",
-      "Let visitors request a private viewing with the piece and preferred store already selected."
+  },
+  {
+    name: 'Jewellery',
+    headline: 'Make fine details easier to shop.',
+    intro: 'Give buyers the confidence to choose a piece online or request a private viewing.',
+    photo: ['jewellery.jpg', 'Layered gold necklaces worn with a white top'],
+    challenge: 'A close-up can show the setting but leave buyers unsure about scale, finish or local availability. Vague sizing and care details add friction to the purchase.',
+    solutions: [
+      ['Macro & on-model photography', 'Show the setting up close and the piece in motion so buyers can judge its scale and finish.'],
+      ['Collection & product pages', 'Surface materials, measurements, fit and care where shoppers compare pieces.'],
+      ['Private viewing requests', 'Pass the chosen piece and preferred store to the team before an appointment.'],
+      ['Collection campaigns', 'Link launch creative to specific pieces and measure product views and appointments by collection.']
     ]
-  ],
-  [
-    "Fashion",
-    "Customers hesitate at checkout when sizing, fit and fabric are unclear. Model shots alone leave shoppers guessing about fabric weight and fit across sizes.",
-    [
-      "Shoot movement clips and pair each product with garment measurements and model sizing.",
-      "Build mobile collection pages with clear variants, stock and returns information.",
-      "Track drop-off from size selection to checkout and test retargeting creative for the affected collection."
+  },
+  {
+    name: 'Fashion',
+    headline: 'Give shoppers the confidence to choose a fit.',
+    intro: 'Make fabric, fit and availability clear from the collection page through checkout.',
+    photo: ['fashion.webp', 'A designer adjusting a garment on a dress form'],
+    challenge: 'Customers hesitate at checkout when they cannot judge sizing, fabric weight or fit from a model shot. Stock and return details can be hard to find on mobile.',
+    solutions: [
+      ['Fit & fabric content', 'Pair movement clips and texture close-ups with garment measurements and model sizing.'],
+      ['Mobile collection pages', 'Make variants, stock, fit guidance and returns easy to compare before checkout.'],
+      ['Collection launch campaigns', 'Send each ad to the relevant look or product so shoppers can find what they saw.'],
+      ['Checkout analysis', 'Measure drop-off after size selection and test follow-up campaigns for the affected collection.']
     ]
-  ],
-  [
-    "Hospitality",
-    "Guests discover rooms elsewhere and struggle to book directly. Guests switch between listings to compare beds, amenities and cancellation terms. Booking staff then repeat the same information by phone.",
-    [
-      "Create room-by-room tours and a comparison of beds, amenities and policies.",
-      "Connect each room page to the corresponding availability search.",
-      "Measure the path from a local search or seasonal campaign through to the booking handoff."
+  },
+  {
+    name: 'Hospitality',
+    headline: 'Turn online discovery into direct bookings.',
+    intro: 'Help guests compare rooms and book directly with your hotel, resort or homestay.',
+    photo: ['hospitality.jpg', 'A pool and sun loungers beside a waterside resort lodge'],
+    challenge: 'Guests switch between booking platforms to compare rooms, amenities and cancellation terms. Commissions can cut into revenue while staff answer repetitive pre-booking questions.',
+    solutions: [
+      ['Website & direct booking', 'Connect each room page to its availability search and explain beds, amenities and booking terms.'],
+      ['Photography & property tours', 'Show rooms and shared spaces with room-by-room imagery and short walkthroughs.'],
+      ['Local search & seasonal campaigns', 'Promote relevant stays and measure which searches and offers lead to the booking step.'],
+      ['Guest enquiry automation', 'Route common questions and prepare opt-in follow-ups so staff can focus on requests that need attention.']
     ]
-  ],
-  [
-    "Education",
-    "Prospective students ask the same course questions and lose touch before admissions open. Students cannot compare eligibility, fees or intakes, while counsellors repeatedly answer questions that could be settled before a call.",
-    [
-      "Build course pages with entry requirements, fees, intake dates and faculty explainers.",
-      "Offer counselling slots from the course page and pass the course choice to admissions.",
-      "Group leads by intake and send opt-in application reminders with the relevant next step."
+  },
+  {
+    name: 'Education',
+    headline: 'Keep interested students moving toward enrolment.',
+    intro: 'Help prospective students compare courses, speak to admissions and keep track of deadlines.',
+    photo: ['education.webp', 'Students collaborating around a table in a campus library'],
+    challenge: 'Prospective students struggle to compare eligibility, fees and intake dates. Counsellors answer the same questions, and interested students can lose touch before applications open.',
+    solutions: [
+      ['Course & admissions pages', 'Publish entry requirements, fees, intake dates and next steps side by side.'],
+      ['Faculty & campus explainers', 'Show what students can expect from classes, facilities and the application process.'],
+      ['Counselling bookings', 'Offer appointment slots from course pages and pass the course choice to admissions.'],
+      ['Intake reminders', 'Group opted-in leads by course and intake so reminders point to the right deadline or application step.']
     ]
-  ],
-  [
-    "Fitness",
-    "Trial enquiries arrive in messages but few prospects schedule their first class. Prospects worry that a class is too advanced or that the timetable will not fit their routine.",
-    [
-      "Film beginner walkthroughs with coaches and show class intensity and equipment needs.",
-      "Link each class to its live timetable and a trial booking.",
-      "Track trial attendance and follow up with a membership option that fits the classes attended."
+  },
+  {
+    name: 'Fitness',
+    headline: 'Turn trial interest into a first class.',
+    intro: 'Help beginners understand the sessions, choose a time and get through the door.',
+    photo: ['fitness.webp', 'A trainer guiding clients in a strength training studio'],
+    challenge: 'Trial enquiries stall in messages. Prospects worry a class will be too advanced, cannot tell what to bring or discover too late that the timetable does not fit.',
+    solutions: [
+      ['Class guides & coach videos', 'Show class intensity, equipment and what a beginner can expect in the first session.'],
+      ['Live timetables & trial booking', 'Link each session to an available trial slot and explain what to bring.'],
+      ['Local trial campaigns', 'Send nearby prospects to the session and location promoted in the campaign.'],
+      ['Trial-to-membership follow-up', 'Record attendance and follow up with membership options that fit the classes people tried.']
     ]
-  ],
-  [
-    "Retail",
-    "Nearby shoppers cannot tell what is available before making the trip. Shoppers message several branches to ask about a product, then arrive at a store that does not carry it.",
-    [
-      "Maintain branch-specific maps listings, hours and product landing pages.",
-      "Route stock questions to the selected store with the item details attached.",
-      "Offer pickup requests and send confirmation once staff have checked availability."
+  },
+  {
+    name: 'Retail',
+    headline: 'Give local shoppers a reason to visit.',
+    intro: 'Help shoppers find the right branch, check stock and plan a visit or pickup.',
+    photo: ['retail.webp', 'A shopper browsing shelves in a lifestyle store'],
+    challenge: 'Shoppers message several branches about the same item or arrive at one that does not carry it. Inconsistent opening hours and store details make the trip harder to plan.',
+    solutions: [
+      ['Branch pages & local listings', 'Keep hours, directions and product ranges accurate for each location.'],
+      ['Product discovery pages', 'Show what each store carries and tell shoppers how to confirm availability.'],
+      ['Stock enquiries by location', 'Send the item details to the selected branch so the right team can reply.'],
+      ['Pickup requests', 'Confirm pickup after staff check stock and tell the shopper which branch will hold the item.']
     ]
-  ],
-  [
-    "Automobile",
-    "Test-drive requests and service enquiries get mixed together and follow-ups are missed. A buyer comparing variants needs different information from an owner booking routine maintenance, but both often reach the same inbox.",
-    [
-      "Build model pages with variant comparisons, walkaround videos and test-drive requests.",
-      "Collect vehicle and service details in a separate workshop booking flow.",
-      "Assign requests by branch and team, then track attended test drives and completed service bookings."
+  },
+  {
+    name: 'Automobile',
+    headline: 'Bring the right requests to the right team.',
+    intro: 'Help buyers compare vehicles and keep workshop enquiries moving through a separate booking flow.',
+    photo: ['automobile.webp', 'A silver vehicle on display in a contemporary dealership'],
+    challenge: 'Sales and workshop enquiries land in the same inbox, delaying follow-ups. Buyers comparing variants need different information from owners arranging routine maintenance.',
+    solutions: [
+      ['Model pages & walkarounds', 'Make variants and features easy to compare before customers request a test drive.'],
+      ['Test drive booking', 'Capture the preferred model, branch and appointment time before handing the lead to sales.'],
+      ['Workshop booking', 'Collect vehicle and service details separately so workshop staff can prepare.'],
+      ['Branch routing & tracking', 'Assign each request to the right team and track attended test drives and completed bookings.']
     ]
-  ],
-  [
-    "Manufacturing",
-    "Purchasing teams need specifications before they can request a useful quote. Incomplete drawings, quantities and tolerances lead to repeated emails before an estimator can price a job.",
-    [
-      "Publish searchable capability pages with materials, tolerances and downloadable technical sheets.",
-      "Build quote forms that capture quantities, drawings and delivery requirements.",
-      "Route each request to the right estimator and record quote revisions and follow-up dates."
+  },
+  {
+    name: 'Manufacturing',
+    headline: 'Bring estimators quote requests they can act on.',
+    intro: 'Give purchasing teams the technical information they need to submit a qualified request.',
+    photo: ['manufacturing.webp', 'A technician inspecting a component in a machine shop'],
+    challenge: 'Missing drawings, quantities and tolerances force estimators into repeated emails. Buyers cannot tell whether a supplier can meet the specification before asking for a quote.',
+    solutions: [
+      ['Capability & specification pages', 'Publish materials, tolerances and downloadable technical sheets by process.'],
+      ['Process photography', 'Show production equipment and inspection steps so buyers can assess fit early.'],
+      ['Structured quote requests', 'Capture drawings, quantities and delivery requirements when a buyer submits the request.'],
+      ['Estimator routing & quote tracking', 'Send each request to the right estimator and record quote revisions and follow-up dates.']
     ]
-  ]
+  }
 ];
 const el = id => document.getElementById(id);
 const serviceNotes = [
@@ -147,42 +195,67 @@ services.forEach(([title, body], index) => {
   el('serviceRows').append(marker,row);
 
 });
-const sector = el('sector');
-const indexButtons = industries.map(([title], index) => {
-  sector.add(new Option(title,index));
+const industryPanel = el('industry-showcase');
+const industryPills = el('industry-pills');
+const industryPhoto = el('sectorPhoto');
+const industryStatus = el('industry-status');
+const industryLink = el('sectorLink');
+const industryMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let selectedIndustry = -1;
+let industryTransitions = [];
+
+const industrySelect = el('industry-select');
+industrySelect.addEventListener('change', () => showIndustry(industrySelect.selectedIndex));
+const industryButtons = industries.map(({name}, index) => {
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = title;
-  button.addEventListener('click', () => {
-    if (sector.selectedIndex === index) return;
-    sector.selectedIndex = index;
-    showIndustry();
-  });
-  document.querySelector('.atlas-index').append(button);
+  button.textContent = name;
+  industrySelect.add(new Option(name, index));
+  button.setAttribute('aria-controls', industryPanel.id);
+  button.addEventListener('click', () => showIndustry(index));
+  industryPills.append(button);
   return button;
 });
-function showIndustry() {
-  const [title, problem, solution] = industries[sector.value];
-  indexButtons.forEach((button,index) => button.setAttribute('aria-pressed',String(index === sector.selectedIndex)));
-  el('sectorCount').textContent = String(sector.selectedIndex+1).padStart(2,'0') + ' / ' + industries.length;
-  el('sectorName').textContent = title;
-  el('problem').textContent = problem;
-  el('solution').replaceChildren(...solution.map(text => {
+
+function showIndustry(index) {
+  if (index === selectedIndustry) return;
+  const {name, headline, photo, challenge, solutions} = industries[index];
+  const initial = selectedIndustry === -1;
+  selectedIndustry = index;
+  industryButtons.forEach((button, position) => {
+    button.setAttribute('aria-pressed', String(position === index));
+  });
+
+  el('sectorCount').textContent = String(index + 1).padStart(2, '0') + ' / ' + industries.length;
+  el('sectorName').textContent = name;
+  el('sectorHeadline').textContent = headline;
+  industrySelect.selectedIndex = index;
+  el('sectorChallenge').textContent = challenge;
+  industryPhoto.alt = photo[1];
+  industryPhoto.src = 'media/' + photo[0];
+  industryLink.href = 'industries.html#' + name.toLowerCase().replaceAll(' ', '-');
+  industryLink.setAttribute('aria-label', 'Explore industry: ' + name);
+  el('sectorSolutions').replaceChildren(...solutions.map(([label, text]) => {
     const item = document.createElement('li');
-    item.textContent = text;
+    const heading = document.createElement('h5');
+    const description = document.createElement('p');
+    heading.textContent = label;
+    description.textContent = text;
+    item.append(heading, description);
     return item;
   }));
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const sheet = document.querySelector('.atlas-sheet');
-    sheet.getAnimations({subtree:true}).forEach(animation => animation.cancel());
-    [el('sectorName'),el('problem'),...el('solution').children].forEach((item,index) => {
-      item.animate([{clipPath:'inset(0 0 100% 0)',transform:'translateY(9px)'},{clipPath:'inset(0)',transform:'none'}],
-        {duration:350,delay:24*index,fill:'backwards',easing:'cubic-bezier(.2,.8,.2,1)'});
-    });
+
+  if (initial) return;
+  industryStatus.textContent = 'Showing ' + name + ', ' + (index + 1) + ' of ' + industries.length + '.';
+  industryTransitions.forEach(animation => animation.cancel());
+  if (!industryMotion.matches) {
+    industryTransitions = [industryPanel.animate(
+      [{opacity:.62, transform:'translateY(6px)'}, {opacity:1, transform:'none'}],
+      {duration:300, easing:'cubic-bezier(.2,.8,.2,1)'}
+    ), industryPhoto.animate([{opacity:.3,clipPath:'inset(0 0 5% 0)'},{opacity:1,clipPath:'inset(0)'}], {duration:380})];
   }
 }
-sector.addEventListener('change', showIndustry);
-showIndustry();
+showIndustry(0);
 const dialog = el('navigation');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const opening = document.querySelector('.opening');

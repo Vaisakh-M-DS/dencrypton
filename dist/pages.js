@@ -98,7 +98,8 @@ if (gallery) {
     openSector(i);
   }));
   function applyHash() {
-    const tile = tiles.find(tile=>slug(tile)===location.hash.slice(1));
+    const hash = location.hash.slice(1).replace(/%20/gi, '-');
+    const tile = tiles.find(tile=>slug(tile)===hash);
     if (tile) tile.click();
   }
   addEventListener('hashchange',applyHash);
