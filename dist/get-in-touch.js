@@ -1,3 +1,7 @@
+const byId = id => document.getElementById(id);
+const project = byId('project');
+const [zone,dayTitle,slots,picked,clockMode,month,prev,days,nextMonth,closeTouch] =
+  ['zone','dayTitle','slots','picked','clockMode','month','prev','days','nextMonth','closeTouch'].map(byId);
 const today = new Date();
 today.setHours(0,0,0,0);
 const view = new Date(today.getFullYear(),today.getMonth(),1);
@@ -18,7 +22,8 @@ function renderTimes(){
     slots.append(button);
   }
   if(!slots.children.length)slots.textContent='Choose another day for a later time.';
-  picked.textContent=chosenTime?'Preferred call · '+chosenTime.toLocaleString()+' · '+timezone:'Choose a day and time to include a call preference.';
+  byId('clearTime').hidden = !chosenTime;
+  picked.textContent=chosenTime?'Preferred call · '+chosenTime.toLocaleString()+' · '+timezone:'No time selected';
 }
 clockMode.onclick=()=>{twelve=!twelve;clockMode.textContent=twelve?'Switch to 24h':'Switch to 12h';renderTimes();};
 const format = date => date.toLocaleDateString(undefined,{dateStyle:'long'});
@@ -46,10 +51,42 @@ if (document.referrer) {
   const contactPage = /\/(contact|get-in-touch)(\.html)?\/?$/.test(previous.pathname);
   if (previous.origin === location.origin && !contactPage) closeTouch.href = previous.href;
 }
-document.querySelector('form').onsubmit=event=>{
+
+const serviceOptions = [...project.querySelectorAll('[name=service]')];
+function validateServices() {
+  serviceOptions[0].setCustomValidity(serviceOptions.some(option => option.checked) ? '' : 'Choose at least one service.');
+}
+validateServices();
+serviceOptions.forEach(option => option.addEventListener('change', validateServices));
+
+byId('clearTime').addEventListener('click', () => {
+  chosenTime = null;
+  renderTimes();
+  clockMode.focus();
+});
+
+function downloadBrief(time) {
+  const data = new FormData(project);
+  const lines = [
+    'Name: ' + data.get('name'), 'Business: ' + (data.get('business') || '—'),
+    'Email: ' + data.get('email'), 'Phone: ' + (data.get('phone') || '—'),
+    'Services: ' + data.getAll('service').join(', '), '', data.get('brief')
+  ];
+  if (time) lines.push('', 'Preferred call: ' + time.toLocaleString() + ' · ' + timezone);
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'}));
+  link.download = 'dencrypton-enquiry.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  byId('fileStatus').textContent = 'Download started. Email your brief to Dencrypton when you’re ready.';
+}
+project.addEventListener('submit', event => {
   event.preventDefault();
-  const data=new FormData(event.currentTarget);
-  const body=[data.get('name'),data.get('email'),data.get('service'),data.get('brief'),chosenTime?'Preferred call: '+chosenTime.toLocaleString()+' · '+timezone:''].join('\n');
-  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([body],{type:'text/plain'}));
-  link.download='dencrypton-enquiry.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
-};
+  if (chosenTime && chosenTime <= new Date()) {
+    chosenTime = null;
+    renderTimes();
+    byId('fileStatus').textContent = 'That time has passed. Choose another time or submit again without a call preference.';
+    return;
+  }
+  downloadBrief(chosenTime);
+});

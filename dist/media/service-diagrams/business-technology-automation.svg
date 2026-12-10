@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 116" fill="none" stroke="#263B50" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .wash { fill:#263B50; fill-opacity:.07 }
+    .solid { fill:#263B50; stroke:none }
+    .fine { stroke-width:1.2; opacity:.65 }
+    @media (prefers-reduced-motion:no-preference) {
+      .signal {animation:travel 4s linear infinite;offset-anchor:center}
+      .input {cx:0;cy:0;offset-path:path("M40 58H69")}
+      .up,.down {cx:0;cy:0;animation-delay:-2s}
+      .up {offset-path:path("M101 58H114Q119 58 119 53V32Q119 27 124 27H140")}
+      .down {offset-path:path("M101 58H114Q119 58 119 63V84Q119 89 124 89H140")}
+      @keyframes travel {0% {offset-distance:0%;opacity:0} 8%,42% {opacity:1} 50%,100% {offset-distance:100%;opacity:0}}
+    }
+  </style>
+  <g class="fine"><path d="M40 58h29m32 0h13q5 0 5-5V32q0-5 5-5h16m-39 31h13q5 0 5 5v21q0 5 5 5h16"/></g>
+  <g class="wash"><rect x="8" y="42" width="32" height="32" rx="6"/><rect x="69" y="42" width="32" height="32" rx="6"/><rect x="140" y="11" width="32" height="32" rx="6"/><rect x="140" y="73" width="32" height="32" rx="6"/></g>
+  <path d="m14 52 10 8 10-8v13H14zM77 52h15m-15 6h10m-10 6h13m59-38 5 5 9-10M148 86h16m-16 6h11"/>
+  <g class="solid"><circle class="signal input" r="2.8" cx="40" cy="58"/><circle class="signal up" r="2.8" cx="101" cy="58"/><circle class="signal down" r="2.8" cx="101" cy="58"/></g>
+</svg>

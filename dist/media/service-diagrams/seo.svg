@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 116" fill="none" stroke="#263B50" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .wash { fill:#263B50; fill-opacity:.07 }
+    .solid { fill:#263B50; stroke:none }
+    .fine { stroke-width:1.2; opacity:.65 }
+    @media (prefers-reduced-motion:no-preference) {
+      .bars {transform-origin:0 104px;animation:rise 4s ease-in-out infinite alternate}
+      .trend {stroke-dasharray:100;animation:trace 4s ease-in-out infinite alternate}
+      .cursor {animation:scan 2s ease-in-out infinite alternate}
+      @keyframes rise {from {transform:scaleY(.72)}}
+      @keyframes trace {from {stroke-dashoffset:75}}
+      @keyframes scan {to {transform:translateX(10px);opacity:.3}}
+    }
+  </style>
+  <rect x="10" y="10" width="160" height="27" rx="13.5"/>
+  <circle cx="25" cy="22" r="5"/><path d="m29 26 4 4M42 23h47"/>
+  <path class="cursor" d="M94 17v12"/>
+  <path class="fine" d="M14 104h151"/>
+  <g class="bars wash"><rect x="23" y="88" width="17" height="15" rx="2"/><rect x="51" y="81" width="17" height="22" rx="2"/><rect x="79" y="73" width="17" height="30" rx="2"/><rect x="107" y="66" width="17" height="37" rx="2"/><rect x="135" y="56" width="17" height="47" rx="2"/></g>
+  <path class="trend" pathLength="100" d="m19 80 32-15 25 3 28-17 17 3 28-12"/><path d="m141 41 9 0-3 8"/>
+</svg>

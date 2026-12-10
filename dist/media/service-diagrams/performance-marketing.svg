@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 116" fill="none" stroke="#263B50" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .wash { fill:#263B50; fill-opacity:.07 }
+    .solid { fill:#263B50; stroke:none }
+    .fine { stroke-width:1.2; opacity:.65 }
+    @media (prefers-reduced-motion:no-preference) {
+      .dot {animation:flow 3.6s ease-in infinite}
+      .later {animation-delay:-1.8s;--dx:-14px}
+      .metric {transform-box:fill-box;transform-origin:left;animation:metric 3s ease-in-out infinite alternate}
+      .check {animation:confirm 3.6s ease-in-out infinite}
+      @keyframes flow {0% {opacity:0} 15% {opacity:1} 90%,100% {transform:translate(var(--dx,16px),72px);opacity:0}}
+      @keyframes metric {from {transform:scaleX(.52)}}
+      @keyframes confirm {50% {fill-opacity:.3}}
+    }
+  </style>
+  <g class="wash"><path d="M9 23h94L86 45H26zM29 51h54L70 69H42zM45 75h22l-7 13h-8z"/></g>
+  <g class="solid"><circle class="dot" cx="40" cy="12" r="2.8"/><circle class="dot later" cx="71" cy="10" r="2.8"/></g>
+  <path class="fine" d="M56 93v9h59"/><circle class="check wash" cx="128" cy="101" r="10"/><path d="m123 101 3 3 6-7"/>
+  <rect x="113" y="22" width="58" height="60" rx="5"/><path class="fine" d="M122 32h21M122 52h39M122 70h39"/>
+  <path class="metric" d="M123 46h27m-27 18h20"/>
+</svg>

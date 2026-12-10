@@ -1,27 +1,61 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F5F3ED"><title>Get in touch · Dencrypton</title><link rel="stylesheet" href="style.css"><style>
-body{background:var(--surface);padding:clamp(12px,2vw,32px)}main{max-width:1300px;margin:auto;background:var(--hero);border-radius:28px;padding:clamp(16px,3vw,48px)}.bar,.month{display:flex;align-items:center;justify-content:space-between}.bar a:last-child,.month button{background:var(--surface);border-radius:100px;padding:10px 16px}h1{font-size:clamp(46px,7vw,100px);margin:.55em 0}.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.cards section{background:var(--paper);border-radius:24px;padding:clamp(18px,3vw,42px)}h2{font-size:clamp(25px,3vw,42px);margin:0 0 24px}label{margin-bottom:14px}.month button{background:var(--paper);color:var(--primary)}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:16px;text-align:center}.grid small{padding:8px 0}.grid button{color:var(--primary);padding:10px 0;background:var(--paper);border-radius:10px}.grid button:disabled{opacity:.35}.grid button[aria-pressed=true],.save{background:var(--primary);color:var(--surface)}.save{padding:14px 24px;border-radius:40px;margin-top:16px}.note,#picked{color:var(--ink);margin-top:18px;font-size:15px;line-height:1.45}@media(max-width:720px){.cards{grid-template-columns:1fr}}
-.cards{grid-template-columns:1fr}.cards section:first-child{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.cards section:first-child h2,.cards label:last-child{grid-column:1/-1}.cards .scheduler{background:var(--sage)}.scheduler{display:grid;grid-template-columns:.8fr 1.5fr .85fr;gap:24px}.scheduler>*{min-width:0}.scheduler aside,.calendar{border-right:1px solid var(--line);padding-right:20px}.monogram{display:inline-grid;place-items:center;background:var(--primary);color:var(--surface);border-radius:50%;width:40px;height:40px;margin-bottom:18px}.scheduler aside p{margin:10px 0}.times button{color:var(--primary);border:1px solid var(--control-border);background:var(--surface);border-radius:9px;padding:8px}.times #clockMode{display:block;margin:10px 0}#slots{display:grid;gap:5px;max-height:265px;overflow:auto}#slots [aria-pressed=true]{background:var(--primary);color:var(--surface)}#picked{grid-column:1/-1}@media(max-width:760px){.scheduler,.cards section:first-child{grid-template-columns:1fr}.scheduler aside,.calendar{border:0;padding:0}#slots{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:no-preference){main{animation:touch-arrive .55s ease-out both}@keyframes touch-arrive{from{opacity:.25;transform:translateY(20px)}}}
-@media (max-width: 900px) {
-  .scheduler {grid-template-columns:minmax(0,1fr)}
-  .scheduler aside,.calendar {border:0;padding:0}
-  #slots {grid-template-columns:repeat(auto-fit,minmax(84px,1fr));max-height:none}
-}
-@media (max-width: 760px) {
-  body {padding:8px}
-  main {padding:16px 10px;border-radius:20px}
-  .bar,h1 {margin-inline:6px}
-  .cards,.cards section:first-child {grid-template-columns:minmax(0,1fr)}
-  .cards section {padding:18px 12px;border-radius:16px}
-  label,input,select,textarea {min-width:0}
-  .grid {grid-template-columns:repeat(7,minmax(0,1fr))}
-  .grid button,.month button,.times button,#closeTouch {min-height:44px}
-  #closeTouch {display:inline-flex;align-items:center}
-  .save {width:100%}
-}
-.direct-contact {display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 20px}
-.bar a:last-child:hover,.month button:hover,.grid button:enabled:not([aria-pressed=true]):hover,.times button:not([aria-pressed=true]):hover {background:var(--hero)}
-.save:hover,.grid button[aria-pressed=true]:hover,#slots [aria-pressed=true]:hover {background:var(--primary-hover)}
-.direct-contact a:hover {color:var(--primary-hover)}
-.direct-contact a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;overflow-wrap:anywhere}
-</style></head><body><main><div class="bar"><a class="brand" href="index.html">dencrypton.</a><a id="closeTouch" href="index.html">Close ×</a></div><h1>Get in touch.</h1><nav class="direct-contact" aria-label="Contact options"><div><a href="https://wa.me/919074114352" aria-label="WhatsApp Dencrypton at +91 90741 14352">WhatsApp</a> <a href="tel:+919074114352" aria-label="Call Dencrypton at +91 90741 14352">+91 90741 14352</a></div><a href="mailto:vaisakh491@gmail.com">vaisakh491@gmail.com</a></nav><form><div class="cards"><section><h2>Your project</h2><label>Your name<input name="name" autocomplete="name" required></label><label>Email address<input name="email" type="email" autocomplete="email" required></label><label>Service needed<select required name="service"><option value="">Choose a service</option><option>Website Development</option><option>SEO</option><option>Performance Marketing</option><option>SMM</option><option>Creative &amp; Video Production</option><option>Business Technology &amp; Automation</option></select></label><label>Project brief<textarea name="brief" rows="3" required></textarea></label></section><section class="scheduler"><aside><strong class="monogram">d.</strong><h2>Project call</h2><p>30 minutes</p><p id="zone"></p></aside><div class="calendar"><div class="month"><button type="button" id="prev" aria-label="Previous month">←</button><strong id="month" aria-live="polite"></strong><button type="button" id="nextMonth" aria-label="Next month">→</button></div><div class="grid" id="days"></div></div><div class="times"><strong id="dayTitle"></strong><button id="clockMode" type="button">Switch to 12h</button><div id="slots"></div></div><p id="picked" aria-live="polite">Choose a date if you’d like a call.</p></section></div><p class="note">Save your brief and preferred date as a file. A call requires separate confirmation.</p><button class="save">Download enquiry</button></form></main><script src="get-in-touch.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#F5F3ED">
+  <title>Get in touch · Dencrypton</title>
+  <link rel="stylesheet" href="get-in-touch.css?v=single-form">
+  <script defer src="get-in-touch.js?v=single-form"></script>
+</head>
+<body>
+<main>
+  <header><a class="brand" href="index.html">dencrypton.</a><a id="closeTouch" href="index.html">Close ×</a></header>
+  <section id="projectStep" class="step project">
+    <div class="intro">
+      <p class="label">( START A CONVERSATION )</p>
+      <h1>Let's build something meaningful.</h1>
+      <p class="lede">Tell us what you’re working on, where you want to go and how we can help you get there.</p>
+      <svg class="line-art" viewBox="0 0 440 126" fill="none" stroke="currentColor" aria-hidden="true">
+        <defs><path id="thread" d="M2 84C67 81 95 14 161 19S233 119 290 97 352 21 438 29"/></defs>
+        <g><use href="#thread"/><use href="#thread" y="4"/><use href="#thread" y="8"/><use href="#thread" y="12"/><use href="#thread" y="16"/><use href="#thread" y="20"/></g>
+      </svg>
+      <nav aria-label="Direct contact"><a href="tel:+919074114352">+91 90741 14352</a><a href="https://wa.me/919074114352">WhatsApp ↗</a><a href="mailto:vaisakh491@gmail.com">vaisakh491@gmail.com</a></nav>
+    </div>
+    <form id="project" class="card">
+      <h2 tabindex="-1">Project enquiry</h2>
+      <div class="fields">
+        <label>Name<input required autocomplete="name" name="name"></label>
+        <label>Business name <small>(optional)</small><input autocomplete="organization" name="business"></label>
+        <label>Email<input required type="email" autocomplete="email" name="email"></label>
+        <label>Phone <small>(optional)</small><input type="tel" autocomplete="tel" name="phone"></label>
+      </div>
+      <fieldset><legend>Which services do you need?</legend><div class="pills">
+        <label><input type="checkbox" name="service" value="Website Development"><span>Website Development</span></label>
+        <label><input type="checkbox" name="service" value="SEO"><span>SEO</span></label>
+        <label><input type="checkbox" name="service" value="Performance Marketing"><span>Performance Marketing</span></label>
+        <label><input type="checkbox" name="service" value="SMM"><span>Social Media Marketing</span></label>
+        <label><input type="checkbox" name="service" value="Creative &amp; Video Production"><span>Creative &amp; Video Production</span></label>
+        <label><input type="checkbox" name="service" value="Business Technology &amp; Automation"><span>Business Technology &amp; Automation</span></label>
+      </div></fieldset>
+      <label>Project description<textarea name="brief" required rows="3"></textarea></label>
+    </form>
+  </section>
+  <section class="schedule" aria-labelledby="schedule-title">
+    <aside><h2 id="schedule-title">Schedule a call.</h2><p>Choose a preferred time if you’d like a project call.</p>
+      <dl><dt>Duration</dt><dd>30 minutes</dd><dt>Timezone</dt><dd id="zone"></dd><dt>Your preference</dt><dd id="picked" aria-live="polite"></dd></dl>
+    </aside>
+    <div class="calendar-surface">
+      <div class="month"><button id="prev" type="button" aria-label="Previous month">←</button><h3 id="month" aria-live="polite"></h3><button id="nextMonth" type="button" aria-label="Next month">→</button></div>
+      <div id="days"></div>
+    </div>
+    <div class="calendar-surface">
+      <div class="times"><strong id="dayTitle"></strong><button type="button" id="clockMode">Switch to 12h</button></div>
+      <div id="slots"></div><button type="button" id="clearTime" hidden>Clear preferred time</button>
+    </div>
+  </section>
+  <p class="note">Submit to download your brief, including any preferred call time. Email the file to <a href="mailto:vaisakh491@gmail.com">vaisakh491@gmail.com</a> to share it with Dencrypton. Calls are confirmed separately.</p>
+  <button class="primary" type="submit" form="project">Submit project enquiry</button>
+  <p id="fileStatus" role="status"></p>
+</main>
+</body></html>

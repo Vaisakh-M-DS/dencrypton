@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 116" fill="none" stroke="#263B50" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .wash { fill:#263B50; fill-opacity:.07 }
+    .solid { fill:#263B50; stroke:none }
+    .fine { stroke-width:1.2; opacity:.65 }
+    @media (prefers-reduced-motion:no-preference) {
+      .back,.front {animation:float 4s ease-in-out infinite alternate}
+      .front {animation-direction:alternate-reverse}
+      .heart,.reply {animation:engage 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+      @keyframes float {to {transform:translateY(-4px)}}
+      @keyframes engage {50% {transform:scale(1.09);fill-opacity:.28}}
+    }
+  </style>
+  <g class="back"><rect class="wash" x="12" y="15" width="74" height="77" rx="6"/>
+    <circle cx="24" cy="26" r="3"/><path class="fine" d="M33 26h26M22 74h24m-24 7h16"/>
+    <path d="M22 39h39v25H22zM25 60l10-11 7 6 8-9 9 14"/>
+  </g><g class="front"><rect x="91" y="28" width="75" height="75" rx="6"/>
+    <circle cx="104" cy="39" r="3"/><path class="fine" d="M112 39h30m-40 49h30m-30 7h19"/>
+    <path class="heart wash" d="M128 77s-16-10-16-18c0-8 10-11 16-3 6-8 16-5 16 3 0 8-16 18-16 18z"/>
+  </g><path class="reply" d="M131 11h28v11h-15l-6 5v-5h-7z"/>
+</svg>

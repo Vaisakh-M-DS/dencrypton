@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 116" fill="none" stroke="#263B50" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .wash { fill:#263B50; fill-opacity:.07 }
+    .solid { fill:#263B50; stroke:none }
+    .fine { stroke-width:1.2; opacity:.65 }
+    @media (prefers-reduced-motion:no-preference) {
+      .layout,.lines {transform-box:fill-box;transform-origin:left;animation:reflow 5s ease-in-out infinite alternate}
+      .phone {animation:shift 5s ease-in-out infinite alternate}
+      @keyframes reflow {to {transform:scaleX(.78)}}
+      @keyframes shift {to {transform:translateX(-9px)}}
+    }
+  </style>
+  <g class="browser">
+    <rect x="9" y="14" width="132" height="83" rx="6"/>
+    <path d="M9 28h132M48 106h51M68 97v9m12-9v9"/>
+    <path class="fine" d="M17 21h2m4 0h2m4 0h2"/>
+    <rect class="wash layout" x="19" y="38" width="63" height="46" rx="3"/>
+    <path class="fine layout" d="M26 73l13-15 10 9 12-17 13 23z"/>
+    <path class="lines" d="M90 44h36m-36 10h28m-28 10h20"/>
+  </g>
+  <g class="phone"><rect class="wash" x="144" y="48" width="29" height="56" rx="5"/>
+    <path d="M151 56h14m-14 26h14m-14 6h10m-6 10h5"/>
+    <rect class="wash" x="150" y="62" width="17" height="14" rx="1"/>
+  </g>
+</svg>

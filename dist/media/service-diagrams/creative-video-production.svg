@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 116" fill="none" stroke="#263B50" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .wash { fill:#263B50; fill-opacity:.07 }
+    .solid { fill:#263B50; stroke:none }
+    .fine { stroke-width:1.2; opacity:.65 }
+    @media (prefers-reduced-motion:no-preference) {
+      .playhead {animation:scrub 6s ease-in-out infinite alternate}
+      .wave {transform-origin:0 95px;animation:pulse 1.4s ease-in-out infinite alternate}
+      @keyframes scrub {to {transform:translateX(125px)}}
+      @keyframes pulse {to {transform:scaleY(.55)}}
+    }
+  </style>
+  <rect x="11" y="8" width="158" height="98" rx="6"/>
+  <rect class="wash" x="19" y="16" width="142" height="49" rx="3"/><path d="m83 28 19 12-19 12z"/>
+  <path class="fine" d="M21 74h138"/><g class="wash"><rect x="21" y="79" width="40" height="8" rx="2"/><rect x="64" y="79" width="56" height="8" rx="2"/><rect x="123" y="79" width="36" height="8" rx="2"/></g>
+  <path class="wave" d="M22 95h10l2-3 3 6 4-9 4 10 4-6 4 2h14l3-4 3 7 4-8 3 8 3-4h16l3-3 3 5 4-7 3 8 4-5 5 3h33"/>
+  <g class="playhead"><path d="M26 72v29"/><path class="solid" d="m22 68 8 0-4 6z"/></g>
+</svg>

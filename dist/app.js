@@ -188,7 +188,11 @@ services.forEach(([title, body], index) => {
   more.textContent = 'More information';
   more.setAttribute('aria-label','More information about '+title);
   more.href = ["website-development.html", "seo.html", "performance-marketing.html", "smm.html", "creative-video-production.html", "business-technology-automation.html"][index];
-  row.append(number,heading,description,more);
+  const diagram = document.createElement('img');
+  diagram.className = 'service-diagram';
+  diagram.alt = '';
+  diagram.src = 'media/service-diagrams/' + more.getAttribute('href').replace('.html', '.svg');
+  row.append(number,heading,description,more,diagram);
   const marker = document.createElement('div');
   marker.className = 'service-marker';
   marker.setAttribute('aria-hidden','true');
