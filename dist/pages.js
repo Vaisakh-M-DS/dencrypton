@@ -12,14 +12,15 @@ document.querySelectorAll('[data-switch]').forEach(group=>{
 });
 
 const stageArea=document.querySelector('.stageboard');
-if(stageArea && matchMedia('(min-width:721px) and (prefers-reduced-motion: no-preference)').matches){
+if(stageArea){
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const stages=[...stageArea.querySelectorAll('[data-choice]')];
   let cycle;
   let visible=false;
   let manual=false;
   function schedule(){
     clearInterval(cycle);
-    if(visible && !manual && !document.hidden){
+    if(visible && !manual && !document.hidden && !reduced.matches){
       cycle=setInterval(()=>{
         const active=stages.findIndex(button=>button.getAttribute('aria-pressed')==='true');
         stages[(active+1)%stages.length].click();
@@ -32,6 +33,7 @@ if(stageArea && matchMedia('(min-width:721px) and (prefers-reduced-motion: no-pr
   stageArea.addEventListener('focusin',takeControl);
   new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();},{threshold:.35}).observe(stageArea);
   document.addEventListener('visibilitychange',schedule);
+  reduced.addEventListener('change',schedule);
 }
 let lastHeaderScroll=scrollY;
 addEventListener('scroll',()=>{
@@ -83,57 +85,6 @@ if (showcase) {
   }));
 }
 
-const gallery = document.querySelector('.industrywall');
-if (gallery) {
-  const viewport = gallery.querySelector('.industry-viewport');
-  const tiles = [...gallery.querySelectorAll('[data-choice]')];
-  const slug = tile => tile.textContent.trim().toLowerCase().replaceAll(' ', '-');
-  function openSector(i) {
-    const panel = gallery.querySelector('[data-panel="'+i+'"]');
-    panel.querySelector('h2').focus({preventScroll:true});
-    panel.scrollIntoView({block:'start'});
-  }
-  tiles.forEach((tile,i) => tile.addEventListener('click', () => {
-    history.replaceState(null,'','#' + slug(tile));
-    openSector(i);
-  }));
-  function applyHash() {
-    const hash = location.hash.slice(1).replace(/%20/gi, '-');
-    const tile = tiles.find(tile=>slug(tile)===hash);
-    if (tile) tile.click();
-  }
-  addEventListener('hashchange',applyHash);
-  gallery.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{
-    const index = button.dataset.view === 'index';
-    gallery.classList.toggle('as-index',index);
-    gallery.querySelectorAll('[data-view]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
-    viewport.scrollTo({left:0,top:0,behavior:'instant'});
-  });
-  if (matchMedia('(max-width:720px)').matches) {
-    gallery.querySelector('[data-view="index"]').click();
-  } else {
-    viewport.scrollLeft = (viewport.scrollWidth-viewport.clientWidth)*.28;
-    viewport.scrollTop = (viewport.scrollHeight-viewport.clientHeight)*.30;
-  }
-  let drag, moved = false;
-  viewport.addEventListener('pointerdown',e=>{
-    moved = false;
-    if (e.pointerType!=='mouse' || e.button!==0 || gallery.classList.contains('as-index')) return;
-    drag = {x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
-  });
-  viewport.addEventListener('pointermove',e=>{
-    if (!drag || !e.buttons) {drag=null; return;}
-    if (Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5 && !moved) return;
-    moved=true;
-    viewport.setPointerCapture(e.pointerId);
-    viewport.scrollLeft=drag.left+drag.x-e.clientX;
-    viewport.scrollTop=drag.top+drag.y-e.clientY;
-  });
-  viewport.addEventListener('pointerup',()=>{drag=null;});
-  viewport.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
-  applyHash();
-}
-
 if (stageArea) {
   const strokes = [
     'M-15 80C18 10 123 -25 104 28S8 28 16 81 90 124 138 56',
@@ -156,3 +107,27 @@ if (stageArea) {
   });
 }
 addEventListener('scroll',()=>document.querySelector('header').classList.toggle('raised',scrollY>90),{passive:true});
+
+const schematic = document.querySelector('.detailintro .schematic');
+if (schematic) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function replay() {
+    if (reducedMotion.matches) return;
+    for (const stroke of schematic.querySelectorAll('.ink')) {
+      stroke.getAnimations().forEach(animation => animation.cancel());
+      stroke.animate([{strokeDasharray:'1',strokeDashoffset:1}, {strokeDasharray:'1',strokeDashoffset:0}],
+        {duration:900, easing:'ease-out'});
+    }
+  }
+  schematic.removeAttribute('aria-hidden');
+  schematic.setAttribute('role', 'button');
+  schematic.setAttribute('tabindex', '0');
+  schematic.setAttribute('aria-label', 'Replay ' + document.querySelector('h1').textContent + ' diagram');
+  schematic.addEventListener('click', replay);
+  schematic.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      replay();
+    }
+  });
+}

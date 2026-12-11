@@ -1,0 +1,16 @@
+#menu,.stagerow,.switchrail,.view-tools,.industry-page .industry-nav,.mobile-neighbours,.enquire .chooser {display:none}
+[data-panel][hidden] {display:block!important}
+.paperpile {display:grid;gap:16px;transform:none}
+.paperpile article[data-panel] {position:static;transform:none}
+.wallgrid noscript {display:contents}
+.story,.story-screen {height:auto;position:relative}
+.story-screen .story-lines {grid-area:auto;opacity:1;transform:none}
+.story-lines span,.story-lines:last-child span {transform:none;visibility:visible}
+.industry-page .sector-profile {padding:24px var(--pad);max-width:75ch;margin:auto;scroll-margin-top:90px}
+.industry-page .profile-figure img {width:100%;max-height:55vh;object-fit:cover}
+noscript nav a {display:inline-block;padding:12px}
+#project,.schedule,.schedule ~ .primary,.schedule ~ .note {display:none}
+
+.industry-page .profile-intro {position:static}
+.industry-page .profile-enquiry {display:none}
+.switchstage:has(.paperpile) {height:auto;overflow:visible}
