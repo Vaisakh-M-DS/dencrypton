@@ -4,7 +4,10 @@
   const closeButton = document.getElementById('close');
   const nativeDialog = typeof dialog.showModal === 'function';
 
+  let closing;
   function finishClose() {
+    closing?.cancel();
+    closing = null;
     trigger.setAttribute('aria-expanded', 'false');
     if (nativeDialog) dialog.close();
     else {
@@ -13,7 +16,6 @@
     }
   }
 
-  let closing;
   function close() {
     if (closing) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !dialog.animate) {
@@ -21,8 +23,9 @@
       return;
     }
     closing = dialog.animate([{opacity:1}, {opacity:0, transform:'translateY(-6px)'}], {duration:160});
-    closing.onfinish = () => { closing = null; finishClose(); };
+    closing.onfinish = finishClose;
   }
+  window.addEventListener('pageshow', event => { if (event.persisted && dialog.open) finishClose(); });
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
   trigger.addEventListener('click', () => {
     if (dialog.hasAttribute('open')) return;

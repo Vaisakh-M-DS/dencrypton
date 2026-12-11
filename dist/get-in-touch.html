@@ -7,11 +7,12 @@
   <title>Get in touch · Dencrypton</title>
   <link rel="stylesheet" href="get-in-touch.css?v=single-form">
   <noscript><link rel="stylesheet" href="no-script.css"></noscript>
+  <script defer src="navigation.js"></script>
   <script defer src="get-in-touch.js?v=single-form"></script>
-</head>
+<link rel="stylesheet" href="mobile-menu.css"></head>
 <body>
 <main>
-  <header><a class="brand" href="index.html">dencrypton.</a><details class="contact-menu"><summary>Menu</summary><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="index.html#industries">Industries</a></nav></details><a id="closeTouch" href="index.html">Close ×</a></header>
+  <header><a class="brand" href="index.html">dencrypton.</a><button id="menu" class="contact-menu" type="button" aria-haspopup="dialog" aria-controls="navigation" aria-expanded="false">Menu</button><a id="closeTouch" href="index.html">Close ×</a></header><dialog id="navigation" aria-label="Main menu"><div class="menuhead"><a href="index.html" class="brand">dencrypton<span>.</span></a><a class="menu-contact" href="get-in-touch.html">Get in touch</a><button id="close">Close ×</button></div><div class="menu-stroke" aria-hidden="true"></div><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="industries.html">Industries</a><a href="get-in-touch.html">Contact</a></nav><div class="menu-base"><a href="get-in-touch.html">Start an enquiry ↗</a><span>Dencrypton / Digital growth agency</span></div></dialog>
   <section id="projectStep" class="step project">
     <div class="intro">
       <p class="label">( START A CONVERSATION )</p>

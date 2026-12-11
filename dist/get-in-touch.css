@@ -81,15 +81,10 @@ dd{margin:5px 0 18px;line-height:1.45;overflow-wrap:anywhere}
   .fields input,textarea {font-size:16px}
   #closeTouch,.intro nav a,#clearTime,#clockMode {display:inline-flex;align-items:center;min-height:44px}
   main {padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));padding-bottom:max(60px,env(safe-area-inset-bottom))}
-  header {padding-top:max(18px,env(safe-area-inset-top))}
+  header {position:sticky;top:0;z-index:3;background:#F5F3ED;padding-block: max(8px,env(safe-area-inset-top)) 8px}
 }
 
 .contact-menu {display:none}
-@media (max-width:820px) {
-  .contact-menu {display:block;position:relative;margin-left:auto}
-  .contact-menu summary {cursor:pointer;padding:12px;min-height:44px;list-style:none}
-  .contact-menu summary::-webkit-details-marker {display:none}
-  .contact-menu nav {position:absolute;right:0;top:100%;z-index:2;display:grid;gap:0;padding:8px;background:white;border:1px solid var(--line);border-radius:10px}
-  .contact-menu nav a {padding:10px 18px;min-height:44px}
+@media (max-width:820px),(pointer:coarse) {
+  .contact-menu {display:block;margin-left:auto;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:30px}
 }
-@media (prefers-reduced-motion:no-preference) { .contact-menu[open] nav {animation:arrive .2s ease-out} }
