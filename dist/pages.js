@@ -37,9 +37,11 @@ if(stageArea){
 }
 let lastHeaderScroll=scrollY;
 addEventListener('scroll',()=>{
+  const header=document.querySelector('header');
+  header.classList.toggle('raised',scrollY>90);
   const delta=scrollY-lastHeaderScroll;
   if(Math.abs(delta)<6)return;
-  document.querySelector('header').classList.toggle('slide-away',delta>0 && scrollY>90);
+  header.classList.toggle('slide-away',delta>0 && scrollY>90);
   lastHeaderScroll=scrollY;
 },{passive:true});
 
@@ -106,7 +108,7 @@ if (stageArea) {
     button.prepend(drawing);
   });
 }
-addEventListener('scroll',()=>document.querySelector('header').classList.toggle('raised',scrollY>90),{passive:true});
+
 
 const schematic = document.querySelector('.detailintro .schematic');
 if (schematic) {

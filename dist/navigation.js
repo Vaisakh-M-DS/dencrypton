@@ -54,13 +54,18 @@
         if (!entry.isIntersecting) continue;
         const node = entry.target;
         if (compact.matches && !reduced.matches) {
-          node.animate([{opacity:.65, translate:'0 12px'}, {opacity:1, translate:'0 0'}],
-            {duration:380, easing:'ease-out'});
+          const card = node.matches('.service-card,.workcards article');
+          const tilt = node.matches(':nth-of-type(even)') ? 3 : -3;
+          const start = card
+            ? {opacity:.55, translate:'0 26px', rotate:tilt+'deg', scale:.97}
+            : {opacity:.65, translate:'0 12px'};
+          node.animate([start, {opacity:1, translate:'0 0', rotate:'0deg', scale:1}],
+            {duration:card ? 620 : 380, easing:'cubic-bezier(.22,.68,.2,1)'});
         }
         arrival.unobserve(node);
       }
     }, {threshold:.08});
-    document.querySelectorAll('footer nav,.service-card,.workcards article,.schematic').forEach(node => arrival.observe(node));
+    document.querySelectorAll('footer nav,.workcards article,.schematic,.service-chapter h2,.profile-figure img').forEach(node => arrival.observe(node));
     // Homepage service cards are created by the next deferred script.
     document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('.service-card').forEach(node => arrival.observe(node)), {once:true});
   }

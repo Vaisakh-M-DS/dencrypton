@@ -17,11 +17,15 @@ function initIndustryCanvas(gallery) {
   gallery.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{
     const index = button.dataset.view === 'index';
     gallery.classList.toggle('as-index',index);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      grid.animate([{opacity:.45, translate:'0 8px'}, {opacity:1, translate:'0 0'}],
+        {duration:260, easing:'ease-out'});
+    }
     gallery.querySelectorAll('[data-view]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
     viewport.scrollTo({left:0,top:0,behavior:'instant'});
   });
   viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) * .28;
-  viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) * .30;
+  viewport.scrollTop = matchMedia('(max-width:720px)').matches ? 0 : (viewport.scrollHeight - viewport.clientHeight) * .30;
   new IntersectionObserver(([entry]) => gallery.classList.toggle('canvas-visible', entry.isIntersecting))
     .observe(viewport);
   let drag, moved = false;

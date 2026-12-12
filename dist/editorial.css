@@ -196,7 +196,7 @@ footer{display:grid;grid-template-columns:1fr 1fr;align-content:space-between;ga
 .enquire .pillrow{gap:1.8vw;margin-right:calc(-1 * var(--pad));scrollbar-width:none}.pillrow button{min-width:36vw;border-width:3px}.pillrow:nth-child(2){opacity:.92}.pillrow:nth-child(2):focus-within,.pillrow:nth-child(2):hover{opacity:1}
 .tokens{position:absolute;inset:0;overflow:hidden;pointer-events:none}.tokens i{position:absolute;bottom:12%;left:var(--x);font:500 clamp(22px,3vw,60px)/1 Arial;letter-spacing:-.08em;display:grid;place-items:center;width:5.8vw;aspect-ratio:1;border-radius:50%;color:var(--surface);background:var(--primary);box-shadow:inset -2px -4px 0 #20212430,0 6px 12px #20212445;transform:rotate(calc(var(--n)*32deg))}
 @media(prefers-reduced-motion:no-preference){.schematic .ink{stroke-dasharray:1;animation:draw-route 1.4s ease-out both}@keyframes draw-route{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.tokens i{animation:coin-in 1.65s calc(.7s + var(--n)*.08s) both}@keyframes coin-in{0%{translate:0 -90vh;rotate:-135deg}63%{translate:0 0}76%{translate:0 -9vh}90%{translate:0 0}95%{translate:0 -1.5vh}100%{translate:0 0}}}
-@media(max-width:720px){.detailintro{padding-top:110px;padding-bottom:46px;gap:28px}.detailintro h1{max-width:100%;font-size:clamp(38px,9vw,68px)}.detailintro p{max-width:76%}.schematic{right:0;width:44%;height:48%;opacity:.48}.detailintro small{position:static;font-size:11px}.stageboard{padding:24px 14px}.stagerow{gap:4px;scroll-snap-type:x proximity}.stagerow button{flex:0 0 34%;min-height:145px;scroll-snap-align:center}.stagerow button[aria-pressed=true]{flex:0 0 42%}.stageboard article{grid-template-columns:1fr;gap:12px;margin-top:24px}.workdeck{padding:45px 18px}.workcards{gap:12px}.workcards article,.workcards article+article{width:100%;margin:0;padding:16px;min-height:205px}.workcards article:nth-child(n){transform:rotate(-1deg)}#navigation nav{width:80%}.menu-contact{display:none}.tokens i{bottom:8%;width:7vw}.pillrow button{min-width:66vw}}
+@media(max-width:720px){.detailintro{padding-top:110px;padding-bottom:46px;gap:28px}.detailintro h1{max-width:100%;font-size:clamp(38px,9vw,68px)}.detailintro p{max-width:76%}.schematic{right:0;width:44%;height:48%;opacity:.48}.detailintro small{position:static;font-size:11px}.stageboard{padding:24px 14px}.stagerow{gap:8px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}.stagerow button{flex:0 0 34%;min-height:145px;scroll-snap-align:center}.stagerow button[aria-pressed=true]{flex:0 0 42%}.stageboard article{grid-template-columns:1fr;gap:12px;margin-top:24px}.workdeck{padding:45px 18px}.workcards{gap:12px}.workcards article,.workcards article+article{width:100%;margin:0;padding:16px;min-height:205px}.workcards article:nth-child(n){transform:rotate(-1deg)}#navigation nav{width:80%}.menu-contact{display:none}.tokens i{bottom:8%;width:7vw}.pillrow button{min-width:66vw}}
 .detailintro h1{font-weight:400;letter-spacing:-.036em;max-width:66%;line-height:1.07}
 .innerpage header .talk{background:var(--paper);color:var(--primary)}
 .workdeck h2,.stageboard article h2{font-weight:400;letter-spacing:-.045em}
@@ -376,7 +376,7 @@ footer .foot-top,footer small {align-self:end;margin-top:3vw}
   .poster-copy {position:static}
   .poster-copy p {position:absolute;bottom:calc(4% + 2vw + 22px);right:var(--pad);margin:0;width:28%}
 }
-@media(max-width:720px){.wallgrid{width:850px;height:max(106%,760px);gap:14px;padding:80px 35px 45px}.wallgrid a:nth-child(n){width:134px}}
+
 @media(prefers-reduced-motion:no-preference){
   .innerpage main>section:first-of-type{animation:page-arrival .55s var(--sweep) both}
   @keyframes page-arrival{from{opacity:.25;translate:0 22px}}
@@ -397,7 +397,7 @@ footer .foot-top,footer small {align-self:end;margin-top:3vw}
   .story-screen {position:relative;top:auto;height:auto;min-height:0;padding:54px 12px;gap:24px}
   .story-screen .story-lines {grid-area:auto}
   .story-lines span {transform:none;visibility:visible!important}
-  #services .service-card {position:relative;top:auto;transform:none!important;margin:0 0 16px}
+  #services .service-card {position:relative;top:auto;margin:0 0 16px}
   .service-card + .service-marker {margin:0}
   #serviceRows {padding-bottom:0}
   #serviceRows::after {display:none}
@@ -439,10 +439,10 @@ footer .foot-top,footer small {align-self:end;margin-top:3vw}
   .poster h1 {font-size:clamp(30px,8.3vw,60px);line-height:1}
   .poster-copy p {width:auto;max-width:40ch;margin:20px 0 0;font-size:16px}
   .poster-foot {position:relative;inset:auto;flex-wrap:wrap}
-  .story-screen {padding:36px 16px}
+  .story-screen {padding:clamp(28px,8vw,52px) 20px}
   .workcards {gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .workcards article:nth-child(n) {width:auto;min-height:0;padding:20px;margin:0;opacity:1;transform:none;rotate:none;translate:none}
-  #services .service-card {animation:none;min-height:0}
+  #services .service-card {min-height:0}
   .detailintro {padding-top:35px}
   .detailintro p {max-width:100%}
   input, select, textarea {font-size:16px}
@@ -484,7 +484,7 @@ body:has(.switchstage) .talk:hover, .innerpage:has(.industry-scene) .talk:hover 
   header .talk {display:inline-flex}
   .poster h1 span {display:flex;justify-content:flex-start;flex-wrap:wrap;gap:0 .24em}
   .poster h1 b {display:block}
-  .poster h1 {font-size:clamp(30px,calc(14vw - 15px),72px);letter-spacing:-.035em}
+  .poster h1 {font-size:clamp(34px,10.6vw,72px);letter-spacing:-.04em;text-wrap:balance}
   .poster .tokens {position:relative;inset:auto;display:block;height:64px;order:2}
   .poster-foot {order:3;align-items:center}
   .tokens i {width:clamp(26px,7vw,42px)}
@@ -499,8 +499,8 @@ body:has(.switchstage) .talk:hover, .innerpage:has(.industry-scene) .talk:hover 
   .industry-viewport,.as-index .industry-viewport {height:100%}
   .industry-scene .view-tools {position:static;justify-self:end;margin:4px 10px 8px}
   .as-index .wallgrid {padding-top:20px;padding-bottom:80px}
-  .industrywall:not(.as-index) .wallgrid {width:max(760px,182%);height:max(640px,125%);padding:38px 42px 80px;gap:16px 24px}
-  .industrywall:not(.as-index) .wallgrid a {width:clamp(120px,32vw,154px)}
+  .industrywall:not(.as-index) .wallgrid {width:100%;height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;padding:36px 7% 54px;gap:30px 10%}
+  .industrywall:not(.as-index) .wallgrid a {width:min(100%,180px)}
   .view-tools {z-index:2}
 }
 @media (max-width:350px) {header .talk,header #menu,.innerpage header #menu {padding-inline:8px}}
