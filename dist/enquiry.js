@@ -12,7 +12,6 @@
   const chooser = document.querySelector('.chooser');
   const form = document.querySelector('.enquire form');
   const rows = [];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mobileLabel = document.createElement('label');
   mobileLabel.className = 'mobile-service';
   mobileLabel.textContent = 'Choose a service';
@@ -20,25 +19,24 @@
   services.forEach((service, index) => mobileSelect.add(new Option(service[2], index)));
   mobileLabel.append(mobileSelect);
   chooser.querySelector('.pillrows').before(mobileLabel);
-  mobileSelect.onchange = () => selectService(mobileSelect.selectedIndex, false);
-  function selectService(index, animate) {
+  mobileSelect.onchange = () => selectService(mobileSelect.selectedIndex);
+  function selectService(index) {
     selected = index;
     mobileSelect.selectedIndex = index;
     for (const row of rows) {
-      const buttons = Array.from(row.children);
-      for (const button of buttons) {
+      row.querySelectorAll('button').forEach(button => {
         button.setAttribute('aria-pressed', String(Number(button.dataset.index) === index));
-      }
-      const target = buttons.filter(button => Number(button.dataset.index) === index)
-        .sort((a,b) => Math.abs(a.offsetLeft-row.scrollLeft)-Math.abs(b.offsetLeft-row.scrollLeft))[0];
-      row.scrollTo({left:target.offsetLeft, behavior:animate && !reduced.matches ? 'smooth' : 'instant'});
+      });
     }
   }
-  for (const direction of [1,-1]) {
+  for (const direction of [1, -1]) {
     const row = document.createElement('div');
     row.className = 'pillrow';
     row.setAttribute('role', 'group');
     row.setAttribute('aria-label', 'Choose a service');
+    const track = document.createElement('div');
+    track.className = 'pilltrack';
+    row.append(track);
     rows.push(row);
     for (let slot = 0; slot < services.length * 3; slot++) {
       const index = (selected + direction * slot + services.length * 3) % services.length;
@@ -47,14 +45,37 @@
       button.dataset.index = index;
       button.textContent = services[index][1];
       button.setAttribute('aria-label', services[index][2]);
-      button.tabIndex = direction === 1 && slot >= services.length && slot < services.length*2 ? 0 : -1;
-      button.addEventListener('click', () => selectService(index, true));
-      row.append(button);
+      if (slot < services.length || slot >= services.length * 2) {
+        button.setAttribute('aria-hidden', 'true');
+        button.tabIndex = -1;
+      }
+      button.addEventListener('click', () => selectService(index));
+      track.append(button);
     }
     chooser.querySelector('.pillrows').append(row);
-    row.scrollLeft = row.children[services.length].offsetLeft;
+    const measure = () => {
+      const cycleWidth = track.children[services.length].getBoundingClientRect().left
+        - track.children[0].getBoundingClientRect().left;
+      if (!track.children[0].offsetWidth || cycleWidth <= 0) return;
+      track.style.setProperty('--cycle-width', cycleWidth + 'px');
+      track.style.setProperty('--cycle-duration', Math.min(75, Math.max(50, cycleWidth / 30)) + 's');
+    };
+    new ResizeObserver(measure).observe(track);
+    row.addEventListener('focusin', event => {
+      if (event.target.matches(':focus-visible')) {
+        event.target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+      }
+    });
+    row.addEventListener('focusout', event => {
+      if (!row.contains(event.relatedTarget)) row.scrollLeft = 0;
+    });
+    measure();
+    row.classList.add(direction === 1 ? 'marquee-left' : 'marquee-right');
   }
-  selectService(selected, false);
+  selectService(selected);
+  new IntersectionObserver(([entry]) => {
+    for (const row of rows) row.firstElementChild.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+  }).observe(chooser);
   document.getElementById('next').onclick = () => {
     chooser.hidden = true;
     form.hidden = false;
@@ -66,8 +87,8 @@
     form.hidden = true;
     chooser.hidden = false;
     if (mobileSelect.offsetWidth) mobileSelect.focus({preventScroll:true});
-    else rows[0].querySelector('[aria-pressed=true][tabindex="0"]').focus({preventScroll:true});
-    selectService(selected, false);
+    else rows[0].querySelector('.pilltrack button:not([aria-hidden])[aria-pressed=true]').focus({preventScroll:true});
+    selectService(selected);
   };
   form.onsubmit = event => {
     event.preventDefault();

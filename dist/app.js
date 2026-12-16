@@ -55,17 +55,39 @@ const header = document.querySelector('header');
 const storyLines = [...screen.querySelectorAll('.story-lines span')];
 const serviceCards = [...document.querySelectorAll('.service-card')];
 const serviceMarkers = [...document.querySelectorAll('.service-marker')];
+const shortScreen = matchMedia('(max-height:500px) and (pointer:coarse)');
+const compactCards = matchMedia('(max-width:720px), (max-height:620px)');
+const cardObserver = new ResizeObserver(entries => {
+  for (const {target} of entries) {
+    target.style.setProperty('--card-height', target.offsetHeight + 'px');
+  }
+  scheduleStory();
+});
+serviceCards.forEach((card, i) => {
+  cardObserver.observe(card);
+  // A sticky card can have keyboard focus underneath a later card.
+  card.querySelector('a').addEventListener('focus', event => {
+    if (!event.target.matches(':focus-visible') || motion.matches) return;
+    const top = parseFloat(getComputedStyle(card).top);
+    const marker = serviceMarkers[i].getBoundingClientRect().top;
+    if (marker < top || card.getBoundingClientRect().bottom > innerHeight) {
+      window.scrollBy({top:marker - top,behavior:'instant'});
+    }
+  });
+});
 function paintServices() {
-  if (motion.matches || compactLayout.matches) return;
+  if (motion.matches) return;
   const bounds = document.getElementById('services').getBoundingClientRect();
   if (bounds.bottom < 0 || bounds.top > innerHeight) return;
   const positions = serviceMarkers.map(marker => marker.getBoundingClientRect().top);
+  const pins = serviceCards.map(card => parseFloat(getComputedStyle(card).top) || 0);
+  const distance = Math.max(180,innerHeight * .55);
+  const rotation = compactCards.matches ? .5 : 1;
   serviceCards.forEach((card,index) => {
-    const pin = parseFloat(getComputedStyle(card).top) || 0;
-    const distance = Math.max(180,innerHeight * .55);
+    const pin = pins[index];
     const arrival = Math.min(1,Math.max(0,(positions[index]-pin)/distance));
     const covered = Math.min(1,Math.max(0,1-((positions[index+1] ?? Infinity)-pin)/distance));
-    const tilt = index % 2 ? 1 : -1;
+    const tilt = index % 2 ? rotation : -rotation;
     card.style.transform = 'rotate('+tilt*(.8+arrival*4)+'deg) scale('+(1-.035*arrival-.045*covered)+')';
   });
 }
@@ -80,7 +102,7 @@ function paintStory() {
   header.classList.toggle('over-story',!motion.matches && rect.top < 36 && rect.bottom > innerHeight * .9);
   screen.style.setProperty('--progress',progress);
   screen.style.setProperty('--blend',Math.min(1,Math.max(0,(progress-.38)/.25)));
-  if (!motion.matches && (!compactLayout.matches || innerHeight >= 500)) {
+  if (!motion.matches && !shortScreen.matches && (!compactLayout.matches || innerHeight >= 500)) {
     for (const [index,line] of storyLines.entries()) {
       const incoming = index >= storyLines.length / 2;
       const order = index % (storyLines.length / 2);
@@ -100,6 +122,8 @@ function scheduleStory() {
 }
 addEventListener('scroll',scheduleStory,{passive:true});
 addEventListener('resize',scheduleStory);
+addEventListener('pageshow',scheduleStory);
+motion.addEventListener('change',scheduleStory);
 paintStory();
 // Ease discrete wheel input. Touch, keyboard, zoom and nested controls stay native.
 let wheelFrame = 0;
@@ -147,89 +171,4 @@ if ('IntersectionObserver' in window) {
   },{threshold:.12});
   document.querySelectorAll('.atlas-head,.stack h2,.enquire h2,.chooser').forEach(node => observer.observe(node));
   if (!compactLayout.matches) document.querySelectorAll('footer nav').forEach(node => observer.observe(node));
-}
-
-// Drop the wordmark discs onto the hero's baseline and let pointer movement scatter them.
-{
-  const hero = document.querySelector('.poster');
-  const discs = [...hero.querySelectorAll('.tokens i')];
-  const layer = hero.querySelector('.tokens');
-  let bodies = [], radius, layerWidth, floor, frame, last = 0, visible = true;
-  function resetDiscs() {
-    cancelAnimationFrame(frame);
-    if (motion.matches) {
-      layer.classList.remove('live'); bodies = [];
-      discs.forEach(disc => disc.style.removeProperty('transform'));
-      return;
-    }
-    layer.classList.add('live');
-    radius = discs[0].offsetWidth / 2;
-    layerWidth = layer.clientWidth;
-    floor = (compactLayout.matches ? layer.clientHeight - 4 : hero.querySelector('.poster-foot').offsetTop) - radius;
-    bodies = discs.map((el,i) => ({
-      el, x:layerWidth*(compactLayout.matches ? .17 + i*.13 : .42 + i*.045), y:-radius*(i*1.7+2),
-      vx:(i%3-1)*35, vy:0, angle:i*33, spin:(i%2?1:-1)*80
-    }));
-    last = 0;
-    wake();
-  }
-  function wake() {
-    cancelAnimationFrame(frame);
-    if (visible && !motion.matches) frame = requestAnimationFrame(tick);
-  }
-  function tick(time) {
-    const dt = Math.min(.024,(time-last)/1000 || .016);
-    last = time;
-    let moving = false;
-    for (const b of bodies) {
-      b.vy += 1450*dt;
-      b.x += b.vx*dt; b.y += b.vy*dt;
-      if (b.y >= floor) {
-        b.y = floor;
-        b.vy = Math.abs(b.vy)>65 ? -b.vy*.43 : 0;
-        b.vx *= .975; b.spin *= .95;
-      }
-      if (b.x<radius || b.x>layerWidth-radius) {
-        b.vx *= -.62;
-        b.x = Math.max(radius,Math.min(layerWidth-radius,b.x));
-      }
-      b.angle += (b.spin+b.vx*.4)*dt;
-    }
-    for (let i=0;i<bodies.length;i++) {
-      const a=bodies[i];
-      for (let j=i+1;j<bodies.length;j++) {
-        const b=bodies[j];
-        const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;
-        const overlap=2*radius-d;
-        if (overlap<=0) continue;
-        const nx=dx/d,ny=dy/d;
-        a.x-=nx*overlap*.5; b.x+=nx*overlap*.5;
-        a.y=Math.min(floor,a.y-ny*overlap*.5); b.y=Math.min(floor,b.y+ny*overlap*.5);
-        const impact=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
-        if (impact>0) {a.vx-=impact*.65*nx;b.vx+=impact*.65*nx;a.vy-=impact*.65*ny;b.vy+=impact*.65*ny;}
-      }
-    }
-    for (const b of bodies) {
-      b.el.style.transform='translate('+ (b.x-radius)+'px,'+(b.y-radius)+'px) rotate('+b.angle+'deg)';
-      moving ||= Math.abs(b.vx)+Math.abs(b.vy)>2 || b.y<floor-2;
-    }
-    if (moving && visible) frame=requestAnimationFrame(tick);
-  }
-  function scatter(event) {
-    const rect=layer.getBoundingClientRect();
-    let touched=false;
-    for (const b of bodies) {
-      const dx=b.x-(event.clientX-rect.left),dy=b.y-(event.clientY-rect.top);
-      if (Math.hypot(dx,dy)<radius*1.65) {
-        b.vx=dx*7; b.vy=-Math.max(180,radius*8); b.spin=b.vx; touched=true;
-      }
-    }
-    if(touched) wake();
-  }
-  hero.addEventListener('pointerdown', scatter, {passive:true});
-  hero.addEventListener('pointermove', scatter, {passive:true});
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;wake();}).observe(hero);
-  new ResizeObserver(resetDiscs).observe(hero);
-  motion.addEventListener('change',resetDiscs);
-  compactLayout.addEventListener('change',resetDiscs);
 }

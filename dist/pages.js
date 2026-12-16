@@ -1,13 +1,27 @@
 document.querySelectorAll('[data-switch]').forEach(group=>{
  const controls=[...group.querySelectorAll('[data-choice]')];
+ const panels=[...group.querySelectorAll('[data-panel]')];
+ const rail=group.querySelector('.stagerow');
+ function centerStep(control) {
+   if (!rail || rail.scrollWidth <= rail.clientWidth) return;
+   const left = rail.scrollLeft + control.getBoundingClientRect().left - rail.getBoundingClientRect().left;
+   rail.scrollTo({left:left - (rail.clientWidth - control.offsetWidth)/2,
+     behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+ }
+ if (rail) {
+   rail.addEventListener('transitionend', event => {
+     if (event.propertyName === 'flex-basis' && event.target.matches('[aria-pressed=true]')) centerStep(event.target);
+   });
+   new ResizeObserver(() => centerStep(rail.querySelector('[aria-pressed=true]'))).observe(rail);
+ }
  controls.forEach((control,index)=>control.onclick=()=>{
    controls.forEach((button,n)=>button.setAttribute('aria-pressed',String(n===index)));
-   if (group.classList.contains('stageboard') && matchMedia('(max-width:720px)').matches) {
-     const rail=control.parentElement;
-     rail.scrollTo({left:control.offsetLeft-rail.offsetLeft-(rail.clientWidth-control.offsetWidth)/2,behavior:'instant'});
-   }
-   group.querySelectorAll('[data-panel]').forEach((panel,n)=>panel.hidden=n!==index);
-
+   panels.forEach((panel,n)=>panel.hidden=n!==index);
+   centerStep(control);
+ });
+ controls.forEach((button,i)=>{
+   panels[i].id='process-step-'+i;
+   button.setAttribute('aria-controls',panels[i].id);
  });
 });
 
@@ -28,10 +42,23 @@ if(stageArea){
     }
   }
   function takeControl(){manual=true;schedule();}
-  stageArea.addEventListener('pointerdown',takeControl);
+  stageArea.addEventListener('click',event=>{if(event.isTrusted)takeControl();});
+  // Ignore compatibility mouse events while a tap recentres the rail in WebKit.
+  let lastTouch = -Infinity;
+  stageArea.addEventListener('pointerdown',event=>{
+    if (event.pointerType !== 'mouse') lastTouch = performance.now();
+    takeControl();
+  });
+  stageArea.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || performance.now()-lastTouch < 900) return;
+    const button = event.target.closest('[data-choice]');
+    if (!button) return;
+    if (!manual) takeControl();
+    if (button.getAttribute('aria-pressed') !== 'true') button.click();
+  });
   stageArea.addEventListener('keydown',takeControl);
   stageArea.addEventListener('focusin',takeControl);
-  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();},{threshold:.35}).observe(stageArea);
+  new IntersectionObserver(entries=>{visible=entries[0].intersectionRatio>=.35;schedule();},{threshold:.35}).observe(stageArea);
   document.addEventListener('visibilitychange',schedule);
   reduced.addEventListener('change',schedule);
 }
@@ -54,6 +81,7 @@ if (deck) {
     frame = 0;
     if (!pinLayout.matches) return;
     const rect = deck.getBoundingClientRect();
+    if (rect.top > innerHeight || rect.bottom < 0) return;
     const pinned = deck.firstElementChild;
     const travel = rect.height - pinned.offsetHeight;
     const progress = (parseFloat(getComputedStyle(pinned).top) - rect.top) / travel;

@@ -1,49 +1,106 @@
-function initIndustryCanvas(gallery) {
+function initIndustryPanels(gallery) {
   const viewport = gallery.querySelector('.industry-viewport');
   const grid = gallery.querySelector('.wallgrid');
-  for (const industry of industryProfiles) {
-    const link = document.createElement('a');
-    link.href = 'industries.html#' + industry.slug;
-    link.draggable = false;
+  const counter = gallery.querySelector('.panel-counter');
+  const progress = gallery.querySelector('.panel-progress span');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const panels = industryProfiles.map((industry, index) => {
+    const panel = document.createElement('article');
+    panel.className = 'industry-panel';
+    panel.style.setProperty('--label-size', Math.min(100, Math.round(1080 / industry.name.length)) + 'px');
+    panel.style.setProperty('--mobile-label-size', Math.min(68, Math.round(600 / industry.name.length)) + 'px');
+    const select = document.createElement('button');
+    select.type = 'button';
+    select.className = 'panel-select';
+    select.setAttribute('aria-label', 'Select ' + industry.name);
+    select.setAttribute('aria-pressed', String(index === 0));
     const photo = new Image();
     photo.src = industry.photo;
     photo.alt = '';
     photo.loading = 'lazy';
-    const title = document.createElement('span');
+    photo.draggable = false;
+    const label = document.createElement('span');
+    label.className = 'panel-label';
+    label.textContent = industry.name;
+    select.append(photo, label);
+    const details = document.createElement('div');
+    details.className = 'panel-details';
+    const title = document.createElement('h3');
     title.textContent = industry.name;
-    link.append(photo, title);
-    grid.append(link);
+    const link = document.createElement('a');
+    link.href = 'industries.html#' + industry.slug;
+    link.textContent = 'Explore Industry ↗';
+    details.append(title, link);
+    panel.append(select, details);
+    grid.append(panel);
+    select.addEventListener('click', () => activate(index));
+    return panel;
+  });
+  let active = 0;
+  // A panel expanding or scrolling underneath a stationary pointer isn't a new hover.
+  let lastX, lastY, lastTouch = -Infinity;
+  viewport.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse') lastTouch = performance.now();
+  });
+  viewport.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || performance.now() - lastTouch < 900) return;
+    if (event.clientX === lastX && event.clientY === lastY) return;
+    lastX = event.clientX;
+    lastY = event.clientY;
+    const index = panels.indexOf(event.target.closest('.industry-panel'));
+    if (index >= 0 && index !== active) activate(index);
+  });
+  function revealPanel() {
+    const panel = panels[active];
+    const rect = panel.getBoundingClientRect();
+    const frame = viewport.getBoundingClientRect();
+    const shift = Math.min(0,rect.left-frame.left) || Math.max(0,rect.right-frame.right);
+    if (Math.abs(shift) > 1) viewport.scrollBy({left:shift,behavior:reduced.matches?'instant':'smooth'});
   }
-  gallery.querySelectorAll('[data-view]').forEach(button=>button.onclick=()=>{
-    const index = button.dataset.view === 'index';
-    gallery.classList.toggle('as-index',index);
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      grid.animate([{opacity:.45, translate:'0 8px'}, {opacity:1, translate:'0 0'}],
-        {duration:260, easing:'ease-out'});
+  grid.addEventListener('transitionend', event => {
+    if (event.propertyName === 'flex-basis' && event.target === panels[active]) revealPanel();
+  });
+  new ResizeObserver(revealPanel).observe(viewport);
+  function activate(index, move = true) {
+    active = (index + panels.length) % panels.length;
+    panels.forEach((panel, position) => {
+      const selected = position === active;
+      panel.classList.toggle('is-active', selected);
+      panel.querySelector('button').setAttribute('aria-pressed', String(selected));
+      panel.querySelector('.panel-details').inert = !selected;
+    });
+    counter.textContent = String(active + 1).padStart(2, '0') + ' / ' + panels.length;
+    progress.style.width = ((active + 1) / panels.length * 100) + '%';
+    if (move) requestAnimationFrame(revealPanel);
+  }
+  activate(0, false);
+  gallery.querySelector('.panel-prev').addEventListener('click', () => activate(active - 1));
+  gallery.querySelector('.panel-next').addEventListener('click', () => activate(active + 1));
+  viewport.addEventListener('keydown', event => {
+    if (event.target !== viewport && !event.target.matches('.panel-select')) return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      activate(active + (event.key === 'ArrowRight' ? 1 : -1));
+      if (event.target !== viewport) panels[active].querySelector('button').focus({preventScroll:true});
     }
-    gallery.querySelectorAll('[data-view]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
-    viewport.scrollTo({left:0,top:0,behavior:'instant'});
   });
-  viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) * .28;
-  viewport.scrollTop = matchMedia('(max-width:720px)').matches ? 0 : (viewport.scrollHeight - viewport.clientHeight) * .30;
-  new IntersectionObserver(([entry]) => gallery.classList.toggle('canvas-visible', entry.isIntersecting))
-    .observe(viewport);
-  let drag, moved = false;
-  viewport.addEventListener('pointerdown',e=>{
-    moved = false;
-    if (e.pointerType!=='mouse' || e.button!==0 || gallery.classList.contains('as-index')) return;
-    drag = {x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
-  });
-  viewport.addEventListener('pointermove',e=>{
-    if (!drag || !e.buttons) {drag=null; return;}
-    if (Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5 && !moved) return;
-    moved=true;
-    viewport.setPointerCapture(e.pointerId);
-    viewport.scrollLeft=drag.left+drag.x-e.clientX;
-    viewport.scrollTop=drag.top+drag.y-e.clientY;
-  });
-  viewport.addEventListener('pointerup',()=>{drag=null;});
-  viewport.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+  let startX = null;
+  let startY = 0;
+  viewport.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1) { startX = null; return; }
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+  }, {passive: true});
+  viewport.addEventListener('touchend', event => {
+    if (startX === null) return;
+    const dx = event.changedTouches[0].clientX - startX;
+    const dy = event.changedTouches[0].clientY - startY;
+    startX = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      activate(active + (dx < 0 ? 1 : -1));
+    }
+  }, {passive: true});
+  new IntersectionObserver(([entry]) => gallery.classList.toggle('panels-visible', entry.isIntersecting), {threshold: .12}).observe(viewport);
 }
 
 function initIndustryDetails() {
@@ -124,14 +181,16 @@ function initIndustryDetails() {
     const index = industryProfiles.findIndex(industry => industry.slug === hash);
     const saved = history.state?.industry;
     select(index >= 0 ? index : saved ?? Math.max(selected, 0), navigate && index >= 0);
-    history.replaceState({...history.state, industry: selected}, '');
+    if (saved !== selected) history.replaceState({...history.state, industry: selected}, '');
   }
   page.addEventListener('click', event => {
     const link = event.target.closest('.industry-tabs a, [data-offset]');
     if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (link.hash !== location.hash) history.pushState(null, '', link.hash);
-    restore(true);
+    const index = industryProfiles.findIndex(industry => '#' + industry.slug === link.hash);
+    if (index < 0) return;
+    if (link.hash !== location.hash) history.pushState({industry:index}, '', link.hash);
+    select(index,true);
   });
   window.addEventListener('hashchange', () => restore(true));
   restore(false);
@@ -140,7 +199,7 @@ function initIndustryDetails() {
 }
 
 const industryCanvas = document.querySelector('#industries.industrywall');
-if (industryCanvas) initIndustryCanvas(industryCanvas);
+if (industryCanvas) initIndustryPanels(industryCanvas);
 if (document.querySelector('.industry-page')) initIndustryDetails();
 
 // A browser can skip its cross-document animation when a navigation is interrupted.

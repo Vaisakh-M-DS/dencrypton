@@ -194,9 +194,8 @@ footer a,footer a:hover,footer .brand span{color:inherit}
 #navigation{inset:1.56vw;width:96.88vw;height:calc(100dvh - 3.12vw);padding:var(--pad)}#navigation nav{width:38%;counter-reset:menu}#navigation nav a{display:grid;grid-template-columns:1fr 1fr;align-items:center;border:0;min-height:14vh;font-size:clamp(28px,3vw,62px);letter-spacing:-.035em}#navigation nav a:before{counter-increment:menu;content:'0' counter(menu);font:14px Arial;writing-mode:vertical-rl}#navigation nav{counter-reset:menu -1}.menu-contact{margin-left:auto;margin-right:12px;background:var(--primary);color:var(--surface);border-radius:40px;padding:10px 20px}
 footer{display:grid;grid-template-columns:1fr 1fr;align-content:space-between;gap:28px;min-height:40vh}footer .brand{grid-column:1/-1}footer nav{justify-self:start}footer small{align-self:end}.foot-top{justify-self:end}
 .enquire .pillrow{gap:1.8vw;margin-right:calc(-1 * var(--pad));scrollbar-width:none}.pillrow button{min-width:36vw;border-width:3px}.pillrow:nth-child(2){opacity:.92}.pillrow:nth-child(2):focus-within,.pillrow:nth-child(2):hover{opacity:1}
-.tokens{position:absolute;inset:0;overflow:hidden;pointer-events:none}.tokens i{position:absolute;bottom:12%;left:var(--x);font:500 clamp(22px,3vw,60px)/1 Arial;letter-spacing:-.08em;display:grid;place-items:center;width:5.8vw;aspect-ratio:1;border-radius:50%;color:var(--surface);background:var(--primary);box-shadow:inset -2px -4px 0 #20212430,0 6px 12px #20212445;transform:rotate(calc(var(--n)*32deg))}
-@media(prefers-reduced-motion:no-preference){.schematic .ink{stroke-dasharray:1;animation:draw-route 1.4s ease-out both}@keyframes draw-route{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.tokens i{animation:coin-in 1.65s calc(.7s + var(--n)*.08s) both}@keyframes coin-in{0%{translate:0 -90vh;rotate:-135deg}63%{translate:0 0}76%{translate:0 -9vh}90%{translate:0 0}95%{translate:0 -1.5vh}100%{translate:0 0}}}
-@media(max-width:720px){.detailintro{padding-top:110px;padding-bottom:46px;gap:28px}.detailintro h1{max-width:100%;font-size:clamp(38px,9vw,68px)}.detailintro p{max-width:76%}.schematic{right:0;width:44%;height:48%;opacity:.48}.detailintro small{position:static;font-size:11px}.stageboard{padding:24px 14px}.stagerow{gap:8px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}.stagerow button{flex:0 0 34%;min-height:145px;scroll-snap-align:center}.stagerow button[aria-pressed=true]{flex:0 0 42%}.stageboard article{grid-template-columns:1fr;gap:12px;margin-top:24px}.workdeck{padding:45px 18px}.workcards{gap:12px}.workcards article,.workcards article+article{width:100%;margin:0;padding:16px;min-height:205px}.workcards article:nth-child(n){transform:rotate(-1deg)}#navigation nav{width:80%}.menu-contact{display:none}.tokens i{bottom:8%;width:7vw}.pillrow button{min-width:66vw}}
+@media(prefers-reduced-motion:no-preference){.schematic .ink{stroke-dasharray:1;animation:draw-route 1.4s ease-out both}@keyframes draw-route{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
+@media(max-width:720px){.detailintro{padding-top:110px;padding-bottom:46px;gap:28px}.detailintro h1{max-width:100%;font-size:clamp(38px,9vw,68px)}.detailintro p{max-width:76%}.schematic{right:0;width:44%;height:48%;opacity:.48}.detailintro small{position:static;font-size:11px}.stageboard{padding:24px 14px}.stagerow{gap:8px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}.stagerow button{flex:0 0 34%;min-height:145px;scroll-snap-align:center}.stagerow button[aria-pressed=true]{flex:0 0 42%}.stageboard article{grid-template-columns:1fr;gap:12px;margin-top:24px}.workdeck{padding:45px 18px}.workcards{gap:12px}.workcards article,.workcards article+article{width:100%;margin:0;padding:16px;min-height:205px}.workcards article:nth-child(n){transform:rotate(-1deg)}#navigation nav{width:80%}.menu-contact{display:none}.pillrow button{min-width:66vw}}
 .detailintro h1{font-weight:400;letter-spacing:-.036em;max-width:66%;line-height:1.07}
 .innerpage header .talk{background:var(--paper);color:var(--primary)}
 .workdeck h2,.stageboard article h2{font-weight:400;letter-spacing:-.045em}
@@ -227,7 +226,6 @@ body {padding:var(--frame)}
 .poster h1 {font-size:clamp(43px,7.61vw,168px);line-height:1.01}
 .poster-copy p {position:static;width:min(29%,38ch);margin:3.5vw 0 0 auto;font-size:clamp(14px,1.25vw,23px);line-height:1.55}
 .poster-foot {font:400 clamp(11px,1.15vw,18px)/1.3 Arial,sans-serif;letter-spacing:normal}
-.poster .tokens {z-index:1}
 .detailintro h1 {line-height:1;scale:1;text-wrap:wrap;max-width:68%;font-size:7.61vw}
 .detailintro {padding-top:7.15vw;gap:5.7vw}
 .detailintro .schematic {stroke-width:1.25}
@@ -328,7 +326,7 @@ footer .foot-top,footer small {align-self:end;margin-top:3vw}
   .paperpile article {min-height:260px}
   .contact-options {grid-template-columns:1fr 1fr}
   .contactstage {margin-top:66px}
-  footer {grid-template-columns:1fr 1fr;row-gap:28px}
+  footer {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px;overflow-wrap:anywhere}
   footer .brand,.footer-contact {grid-column:1/-1}
   footer small {grid-column:1}
   .enquire .pillrow button {min-width:70vw}
@@ -369,9 +367,6 @@ footer .foot-top,footer small {align-self:end;margin-top:3vw}
   .industrywall article h3 {margin:22px 0 12px}
 }
 @media(prefers-reduced-motion:reduce){.workcards article{opacity:1!important}.wallgrid img,.sector-art{transition:none}}
-.tokens.live i {left:0;top:0;bottom:auto;animation:none;will-change:transform}
-.tokens i:nth-child(odd) {background:var(--surface);color:var(--primary)}
-.tokens i::after {content:'';position:absolute;inset:5%;border:1px solid #ffffff57;border-radius:50%}
 @media(min-width:721px) and (min-height:550px) {
   .poster-copy {position:static}
   .poster-copy p {position:absolute;bottom:calc(4% + 2vw + 22px);right:var(--pad);margin:0;width:28%}
@@ -421,7 +416,8 @@ footer .foot-top,footer small {align-self:end;margin-top:3vw}
     position:sticky;
     inset:0 auto auto;
     z-index:9;
-    gap:8px;
+    gap:4px 8px;
+    flex-wrap:wrap;
     padding:6px 10px;
     margin-bottom:8px;
     border:1px solid var(--line);
@@ -480,19 +476,35 @@ body:has(.switchstage) .talk:hover, .innerpage:has(.industry-scene) .talk:hover 
   body {padding-left:max(var(--frame),env(safe-area-inset-left));padding-right:max(var(--frame),env(safe-area-inset-right))}
   header,.innerpage header {padding-top:max(6px,env(safe-area-inset-top))}
   footer {padding-bottom:max(var(--pad),env(safe-area-inset-bottom))}
-  footer nav a,.footer-contact a {display:inline-flex;align-items:center;min-height:44px}
+  footer nav a,.footer-contact a,footer .foot-top {display:inline-flex;align-items:center;min-height:44px}
+  .enquire #back,.enquire .pillrow button {min-height:44px}
+  .enquire form,.enquire label,.enquire input,.enquire textarea {min-width:0;overflow-wrap:anywhere}
   header .talk {display:inline-flex}
-  .poster h1 span {display:flex;justify-content:flex-start;flex-wrap:wrap;gap:0 .24em}
-  .poster h1 b {display:block}
-  .poster h1 {font-size:clamp(34px,10.6vw,72px);letter-spacing:-.04em;text-wrap:balance}
-  .poster .tokens {position:relative;inset:auto;display:block;height:64px;order:2}
-  .poster-foot {order:3;align-items:center}
-  .tokens i {width:clamp(26px,7vw,42px)}
+  .poster h1 {
+    display:flex;flex-wrap:wrap;column-gap:.23em;overflow:clip;
+    font-size:clamp(29px,10.4vw,72px);letter-spacing:-.04em;line-height:1.04;
+  }
+  .poster h1 span {display:contents}
+  .poster h1 span:nth-child(2) b:first-child {flex-basis:100%}
+  .poster-copy p {max-width:46ch}
+  .poster-foot {align-items:center;gap:0 10px;font-size:clamp(11px,2.9vw,14px);padding-top:10px}
   .detailintro .schematic {position:static;width:min(100%,330px);height:auto;opacity:1;z-index:auto;justify-self:center}
   .detailintro {gap:20px;padding-block:32px}
-  #services .service-diagram {position:static;order:3;align-self:flex-end;width:clamp(110px,33%,160px);height:auto;margin-top:10px}
-  #services .service-more {order:4;translate:none;margin-top:8px}
-  #services .service-card h3 {overflow-wrap:break-word}
+  #services .service-card {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(72px,23vw,138px);
+    grid-template-rows:auto auto 1fr auto;
+    column-gap:10px;
+    padding:clamp(16px,5vw,28px);
+  }
+  #services .service-card :is(small,h3,p) {grid-column:1/-1}
+  #services .service-card h3 {overflow-wrap:break-word;margin:12px 0;font-size:clamp(25px,7vw,36px);line-height:1.08}
+  #services .service-card p {font-size:clamp(16px,4.2vw,18px);line-height:1.48;margin-bottom:18px}
+  #services .service-diagram {position:static;width:100%;height:auto;align-self:end}
+  #services .service-more {
+    translate:none;margin:0;align-self:end;justify-self:start;display:flex;align-items:center;
+    padding-inline:clamp(12px,3.5vw,21px);font-size:clamp(14px,3.8vw,16px);overflow-wrap:anywhere;
+  }
   .stagerow button:not([aria-pressed=true]) span::before {content:none}
   .as-index .industry-scene,.industry-scene {height:clamp(350px,72svh,640px);min-height:0}
   .industry-scene,.as-index .industry-scene {display:grid;grid-template-rows:minmax(0,1fr) auto}
@@ -545,6 +557,92 @@ body:has(.switchstage) .talk:hover, .innerpage:has(.industry-scene) .talk:hover 
 @media (min-width:721px) and (max-width:1024px) and (pointer:coarse) and (orientation:portrait) {
   .poster {min-height:clamp(540px,75svh,800px)}
 }
+@media (min-width:721px) and (max-width:1100px), (min-width:721px) and (max-height:549px) {
+  .poster-copy {position:relative}
+  .poster-copy p {position:static;width:min(55%,44ch);margin:24px 0 0 auto;font-size:16px}
+  .poster {padding-block:100px 96px}
+  .poster-foot a {display:inline-flex;align-items:center;min-height:44px}
+  .poster-foot {align-items:center;padding-top:8px}
+  header .talk,header #menu {display:inline-flex;align-items:center;min-height:44px}
+  .detailintro {padding-top:max(96px,9vw)}
+}
 @media (min-width:721px) and (max-width:900px) and (pointer:coarse) {
   .switchstage {padding-top:100px}
+}
+
+/* Continuous service rows in the homepage enquiry section. */
+.enquire .pillrow{overflow:hidden;scroll-snap-type:none;scrollbar-width:none}
+.enquire .pilltrack{display:flex;gap:1.8vw;width:max-content;will-change:transform}
+.enquire .pilltrack button{flex:none}
+.enquire .pillrow.marquee-left .pilltrack{transform:translate3d(calc(-1 * var(--cycle-width)),0,0)}
+.enquire .pillrow.marquee-right .pilltrack{transform:translate3d(calc(-2 * var(--cycle-width)),0,0)}
+@media(prefers-reduced-motion:no-preference){
+  .enquire .pillrow.marquee-left .pilltrack{animation:service-marquee-left var(--cycle-duration) linear infinite}
+  .enquire .pillrow.marquee-right .pilltrack{animation:service-marquee-right var(--cycle-duration) linear infinite}
+  @keyframes service-marquee-left{from{transform:translate3d(calc(-1 * var(--cycle-width)),0,0)}to{transform:translate3d(calc(-2 * var(--cycle-width)),0,0)}}
+  @keyframes service-marquee-right{from{transform:translate3d(calc(-2 * var(--cycle-width)),0,0)}to{transform:translate3d(calc(-1 * var(--cycle-width)),0,0)}}
+}
+@media(max-width:720px){.enquire .pillrows{display:grid}.enquire .mobile-service{display:none}.enquire .pilltrack{gap:1.8vw}}
+/* Keep all six choices reachable when movement stops. */
+.enquire .pillrow:has(:focus-visible) {overflow-x:auto}
+.enquire .pillrow:has(:focus-visible) .pilltrack {animation:none;transform:none}
+.enquire .pillrow:has(:focus-visible) button[aria-hidden] {display:none}
+.enquire .pillrow button:focus-visible {outline-offset:-6px}
+@media(prefers-reduced-motion:reduce){
+  .enquire .pillrow {overflow-x:auto}
+  .enquire .pillrows .pillrow .pilltrack {transform:none;will-change:auto}
+  .enquire .pillrow button[aria-hidden] {display:none}
+}
+
+/* Retain the original stacked-card scroll sequence on touch-sized screens. */
+@media (max-width:720px) and (prefers-reduced-motion:no-preference) {
+  #services .service-card {
+    position:sticky;
+    top:min(calc(76px + var(--index)*4px),calc(100svh - var(--card-height, 380px) - 16px));
+    z-index:calc(1 + var(--index));
+    min-height:clamp(320px,48svh,440px);
+    margin-bottom:0;
+    transform-origin:center 20%;
+  }
+  #services .service-card + .service-marker {margin-top:clamp(40px,12svh,108px)}
+  #serviceRows::after {display:block;height:14svh}
+}
+@media (min-width:721px) and (max-height:620px) {
+  #services .service-card {padding:22px 28px;min-height:250px}
+  #services .service-card p {max-width:80%;font-size:16px;line-height:1.45}
+  #services .service-card h3 {margin:10px 0}
+  #services .service-more {translate:none;margin-top:14px;min-height:44px}
+  #services .service-card {top:min(calc(86px + var(--index)*3px),calc(100svh - var(--card-height, 260px) - 12px))}
+  .stack>h2 {position:static}
+}
+
+/* Service-detail process cards respond to hover and tap selection. */
+.stageboard .stagerow button {
+  transition:flex .5s var(--sweep),background-color .5s ease,color .5s ease;
+}
+.stagerow button:focus-visible,.industry-viewport button:focus-visible {outline-offset:-4px}
+.stagerow button[aria-pressed=true]:focus-visible {outline-color:var(--surface)}
+.stagerow button span {min-width:0;overflow-wrap:anywhere}
+@media (max-width:720px) {
+  .stageboard .stagerow button {
+    flex:0 0 clamp(124px,40%,184px);min-width:124px;min-height:168px;padding:42px 10px 20px;
+  }
+  .stageboard .stagerow button[aria-pressed=true] {flex-basis:clamp(150px,54%,240px)}
+  .stageboard article h2 {font-size:clamp(30px,8vw,40px);overflow-wrap:anywhere}
+  .stageboard article {gap:16px;grid-template-columns:minmax(0,1fr)}
+  .stageboard {padding-inline:clamp(12px,4vw,24px)}
+  .detailintro h1 {font-size:clamp(30px,8.65vw,62px)}
+}
+@media (min-width:721px) and (max-width:1100px) {
+  .stagerow button {padding:42px 8px 22px;min-height:210px}
+  .stagerow button[aria-pressed=true] {font-size:clamp(18px,2vw,22px)}
+  .stageboard article {gap:5%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .stageboard article h2 {overflow-wrap:anywhere}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .stageboard article:not([hidden]) {animation:process-panel-reveal .5s var(--sweep) both}
+  @keyframes process-panel-reveal {
+    from {opacity:0;transform:translateY(10px)}
+    to {opacity:1;transform:none}
+  }
 }
