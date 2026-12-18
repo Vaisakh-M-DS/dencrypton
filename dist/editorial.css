@@ -1,9 +1,9 @@
 :root{--pad:clamp(16px,2.8vw,54px);background:var(--surface);scroll-padding-top:80px}body{padding:clamp(8px,1.5vw,24px);background:var(--surface)}.poster,.story-screen,.stack,.enquire,footer{border-radius:clamp(16px,2vw,32px)}header{position:fixed;inset:clamp(8px,1.5vw,24px) clamp(8px,1.5vw,24px) auto;background:transparent;border:0;backdrop-filter:none;color:var(--ink);padding:var(--pad);pointer-events:none;transition:padding .25s}header>*{pointer-events:auto}header.past{color:var(--ink);padding-block:9px;background:color-mix(in srgb,var(--surface) 93%,transparent);border-radius:24px;backdrop-filter:blur(14px)}.brand{font-weight:400;letter-spacing:-.073em}.talk,#menu,#close{border:0;padding:9px 21px}.talk{background:var(--paper);color:var(--primary)}.past .talk{background:var(--hero)}#menu,#close{background:var(--surface);color:var(--primary)}#menu{box-shadow:0 0 0 1px #20212418}.poster{background:var(--hero);color:var(--ink)}.enquire{--enquiry-navy:#263B50;--enquiry-selected:#E3EDF5;--enquiry-hover:#192D40;--focus-ring:var(--enquiry-navy);background:var(--sage);color:var(--ink)}dialog{background:var(--hero);color:var(--ink)}.poster{min-height:calc(100svh - clamp(16px,3vw,48px));position:relative;display:grid;align-items:center;padding:clamp(90px,12vh,160px) var(--pad);isolation:isolate}.poster-copy{position:relative}.poster h1{font-size:clamp(68px,8vw,158px);font-weight:500;line-height:.98;letter-spacing:-.052em;margin:0;text-transform:uppercase}.poster h1 span{display:flex;justify-content:space-between;overflow:clip}.poster h1 b{font-weight:inherit;display:block}.poster h1 .growth{color:var(--primary)}.poster-copy p{position:absolute;right:0;top:67%;width:25%;font-size:clamp(14px,1.16vw,21px);line-height:1.38}.poster-foot{position:absolute;bottom:4%;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;border-top:1px solid var(--control-border);padding-top:2vw;text-transform:uppercase;font-size:12px;letter-spacing:.055em}
 .story{height:205svh;margin-top:16px}.story-screen{position:sticky;top:0;height:100svh;background:var(--paper);display:grid;place-items:center;overflow:hidden;isolation:isolate}.story-screen p{grid-area:1/1;max-width:19em;text-align:center;padding:0 18px;font-size:clamp(32px,4.9vw,84px);letter-spacing:-.055em;line-height:1.02;text-wrap:balance;opacity:calc(1 - var(--blend,0));transform:translateY(calc(var(--blend,0) * -45px))}.story-screen p:last-child{opacity:var(--blend,0);transform:translateY(calc((1 - var(--blend,0)) * 45px))}.drawing{position:absolute;inset:-10%;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M50 0v100M0 50h100' stroke='%23E1EAF2' stroke-width='.3'/%3E%3C/svg%3E");background-size:28% 40%;transform:translateX(calc(var(--progress,0)*7%))}.drawing:after{content:'';position:absolute;top:19%;left:17%;height:55%;aspect-ratio:1;border:1px solid var(--line);border-radius:50% 50% 0 0;background:#E1EAF244}
-.showcase{padding:9vw 0 5vw}.showcase>h2,.stack>h2,.enquire h2{text-align:center;font-weight:500;letter-spacing:-.07em;text-transform:uppercase;line-height:.92}.showcase>h2{font-size:clamp(54px,13.7vw,240px);margin:0 0 8vw}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:4.5vw 3vw}.feature{display:grid;align-content:start}.feature:nth-child(even){position:relative;top:7vw}.photo{aspect-ratio:1.28;border-radius:16px;overflow:hidden;background:var(--paper)}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--sweep)}.feature:hover img,.feature:focus-visible img{transform:scale(1.045)}.feature small{margin:12px 0 4px}.feature strong{font-size:clamp(24px,2.6vw,44px);letter-spacing:-.055em;font-weight:500}.industry article{background:var(--surface)}.industry h4{color:var(--ink)}.stack{background:var(--hero);padding:7vw var(--pad) 6vw}.stack h2,.enquire h2{font-size:clamp(52px,8vw,140px);margin:0 0 6vw}.service-card{border:1px solid var(--line);border-radius:22px;background:var(--surface);position:sticky;top:calc(84px + var(--index)*13px);padding:clamp(25px,4vw,78px);min-height:clamp(270px,42vh,480px);margin:0 auto 17vh;width:min(86%,1200px);box-shadow:0 -5px 20px #20212408;transform:rotate(-1deg)}.service-card:nth-child(even){transform:rotate(.7deg);background:var(--paper)}.service-card:last-child{margin-bottom:0}.service-card small{color:var(--primary)}.service-card h3{margin:18px 0;font-size:clamp(28px,3.7vw,66px)}.service-card p{max-width:54em}.enquire{margin:16px 0;padding:7vw var(--pad);min-height:60vh;display:grid;align-content:center}.chooser{display:flex;justify-content:center;align-items:center;gap:1.7vw;flex-wrap:wrap;font-size:clamp(24px,3.6vw,64px);letter-spacing:-.06em}.enquire .chooser select,.enquire .chooser button,.enquire #back{border:1px solid var(--enquiry-navy);background:var(--surface);color:var(--enquiry-navy);border-radius:99px;padding:.35em .7em;font-size:clamp(18px,2.3vw,40px)}.chooser select{width:min(52vw,590px)}.enquire form{display:grid;gap:14px;width:min(100%,620px);margin:auto}.enquire form button{justify-self:start}.enquire .cta{background:var(--enquiry-navy);color:var(--surface)}.enquire #back{font-size:15px}.enquire .note{font-size:14px}.enquire input,.enquire textarea{color:var(--ink)}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}footer{align-items:start;padding:var(--pad);min-height:36vh;border:0}footer nav{display:grid;gap:10px}dialog nav a{border-color:var(--line)}dialog nav a:hover{color:var(--primary-hover)}dialog img{filter:brightness(0) invert(1);opacity:.13}dialog::backdrop{background:var(--surface)}
+.showcase{padding:9vw 0 5vw}.showcase>h2,.stack>h2,.enquire h2{text-align:center;font-weight:500;letter-spacing:-.07em;text-transform:uppercase;line-height:.92}.showcase>h2{font-size:clamp(54px,13.7vw,240px);margin:0 0 8vw}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:4.5vw 3vw}.feature{display:grid;align-content:start}.feature:nth-child(even){position:relative;top:7vw}.photo{aspect-ratio:1.28;border-radius:16px;overflow:hidden;background:var(--paper)}.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--sweep)}.feature:hover img,.feature:focus-visible img{transform:scale(1.045)}.feature small{margin:12px 0 4px}.feature strong{font-size:clamp(24px,2.6vw,44px);letter-spacing:-.055em;font-weight:500}.industry article{background:var(--surface)}.industry h4{color:var(--ink)}.stack{background:var(--hero);padding:min(7vw,64px) var(--pad) 6vw}.stack h2,.enquire h2{font-size:clamp(52px,8vw,140px);margin:0 0 6vw}.service-card{border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:clamp(25px,4vw,78px);min-height:clamp(270px,42vh,480px);margin:0 auto;box-shadow:0 -5px 20px #20212408;}.service-card small{color:var(--primary)}.service-card h3{margin:18px 0;font-size:clamp(28px,3.7vw,66px)}.service-card p{max-width:54em}.enquire{margin:16px 0;padding:7vw var(--pad);min-height:60vh;display:grid;align-content:center}.chooser{display:flex;justify-content:center;align-items:center;gap:1.7vw;flex-wrap:wrap;font-size:clamp(24px,3.6vw,64px);letter-spacing:-.06em}.enquire .chooser select,.enquire .chooser button,.enquire #back{border:1px solid var(--enquiry-navy);background:var(--surface);color:var(--enquiry-navy);border-radius:99px;padding:.35em .7em;font-size:clamp(18px,2.3vw,40px)}.chooser select{width:min(52vw,590px)}.enquire form{display:grid;gap:14px;width:min(100%,620px);margin:auto}.enquire form button{justify-self:start}.enquire .cta{background:var(--enquiry-navy);color:var(--surface)}.enquire #back{font-size:15px}.enquire .note{font-size:14px}.enquire input,.enquire textarea{color:var(--ink)}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}footer{align-items:start;padding:var(--pad);min-height:36vh;border:0}footer nav{display:grid;gap:10px}dialog nav a{border-color:var(--line)}dialog nav a:hover{color:var(--primary-hover)}dialog img{filter:brightness(0) invert(1);opacity:.13}dialog::backdrop{background:var(--surface)}
 @media(prefers-reduced-motion:no-preference){.poster h1 b{animation:rise .95s var(--sweep) both}.poster h1 span:nth-child(2) b{animation-delay:.095s}.poster h1 span:nth-child(3) b{animation-delay:.18s}}
-@media(max-width:720px){.poster h1{font-size:clamp(44px,10vw,80px)}.poster-copy p{position:static;width:min(85%,355px);margin:26px 0 0 auto}.poster-foot{font-size:10px;padding-top:16px}.talk,#menu{padding:9px 12px}.service-card{width:100%;margin-bottom:12vh;padding:22px}.gallery{gap:28px 12px}.photo{border-radius:12px;aspect-ratio:.8}.feature small{font-size:12px}.stack,.enquire{padding-block:56px}.chooser{gap:12px}.chooser select{font-size:16px;width:100%;max-width:62vw}.enquire{min-height:48vh}.stack h2,.enquire h2{margin-bottom:35px}footer{flex-wrap:wrap;gap:20px;font-size:14px}}
-@media(prefers-reduced-motion:reduce){.story{height:auto}.story-screen{position:relative;height:auto;min-height:65vh;padding:60px 0;gap:25px}.story-screen p,.story-screen p:last-child{grid-area:auto;opacity:1;transform:none}.service-card{position:relative;top:auto;transform:none;margin-bottom:12px}.drawing{transform:none}}
+@media(max-width:720px){.poster h1{font-size:clamp(44px,10vw,80px)}.poster-copy p{position:static;width:min(85%,355px);margin:26px 0 0 auto}.poster-foot{font-size:10px;padding-top:16px}.talk,#menu{padding:9px 12px}.service-card{padding:22px}.gallery{gap:28px 12px}.photo{border-radius:12px;aspect-ratio:.8}.feature small{font-size:12px}.stack,.enquire{padding-block:56px}.chooser{gap:12px}.chooser select{font-size:16px;width:100%;max-width:62vw}.enquire{min-height:48vh}.stack h2,.enquire h2{margin-bottom:35px}footer{flex-wrap:wrap;gap:20px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.story{height:auto}.story-screen{position:relative;height:auto;min-height:65vh;padding:60px 0;gap:25px}.story-screen p,.story-screen p:last-child{grid-area:auto;opacity:1;transform:none}.service-card{position:relative;top:auto;transform:none!important;margin-bottom:12px}.drawing{transform:none}}
 @media(max-width:420px){.poster h1{font-size:10.3vw}.poster-copy{min-width:0}}
 
 /* Keep the guide in the same editorial flow as the image captions. */
@@ -15,10 +15,6 @@
 .industry-picker h3{font-size:clamp(34px,4.2vw,76px);margin:0 0 24px}
 .industry-picker select{background:var(--paper);border-color:var(--control-border);color:var(--primary)}
 .industry article{padding:0;border-radius:0}
-@media(min-width:721px) and (prefers-reduced-motion:no-preference){
-  .stack>h2{position:sticky;top:78px}
-  .service-card{top:calc(clamp(155px,15vw,235px) + var(--index)*8px)}
-}
 @media(max-width:720px){.industry-picker{position:static}.industry-picker h3{margin-bottom:16px}.industry{gap:30px}}
 @media(prefers-reduced-motion:no-preference){
   .enquire form:not([hidden]){animation:section-arrival .45s var(--sweep) both}
@@ -31,8 +27,6 @@
     @keyframes photo-drift{from{translate:0 -3%}to{translate:0 3%}}
     .feature strong{animation:caption-rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
     @keyframes caption-rise{from{translate:0 8px}to{translate:0 0}}
-    .service-card{animation:card-arrive linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
-    @keyframes card-arrive{from{rotate:2deg;scale:.96}to{rotate:0deg;scale:1}}
   }
 }
 
@@ -117,24 +111,26 @@
 #serviceInfo::backdrop{background:#20212499}
 #dismissInfo{display:block;margin-left:auto;margin-bottom:20px}
 #serviceInfo p{line-height:1.55}
-@media(max-width:720px),(max-height:620px){#services .service-card{position:relative;top:auto;width:100%;margin-bottom:24px}#services .service-card p{max-width:100%}#services .service-diagram{right:5%;bottom:22px;width:min(22%,82px);height:44px;object-fit:contain}.service-more{margin-top:18px}}
+@media(max-width:720px),(max-height:620px){#services .service-card{width:100%}#services .service-card p{max-width:100%}#services .service-diagram{right:5%;bottom:22px;width:min(22%,82px);height:44px;object-fit:contain}.service-more{margin-top:18px}}
 
-/* Stacked service cards must stay below the site header at every scroll position. */
+/* The marker stays in flow while its card sticks. Keep one gap per pair. */
 #services {isolation:isolate}
-#serviceRows{position:relative;display:flow-root}
-.service-marker{height:0;pointer-events:none}
-@media(prefers-reduced-motion:no-preference){
-  #services .service-card{position:sticky;top:calc(clamp(120px,18vh,200px) + var(--index)*5px);z-index:calc(1 + var(--index));animation:none;transform-origin:center 20%;margin-bottom:clamp(85px,17vh,180px)}
-  #services .service-card:last-child{margin-bottom:0}
-  #serviceRows{padding-bottom:12vh}
+#services > h2 {margin-bottom:clamp(35px,5vw,56px)}
+#serviceRows {position:relative;display:flow-root}
+.service-marker {height:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference) {
+  #services > h2 {position:var(--heading-position,static);top:var(--heading-top,auto)}
+  #services .service-card {
+    position:sticky;
+    top:calc(var(--stack-top,100px) + var(--index) * var(--stack-step,5px));
+    z-index:calc(1 + var(--index));
+    transform-origin:center;
+    margin:0 auto;
+  }
+  #services .service-card + .service-marker {margin-top:clamp(32px,7svh,76px)}
+  #serviceRows::after {content:'';display:block;height:clamp(72px,14svh,160px)}
 }
-@media(max-height:540px) and (prefers-reduced-motion:no-preference){#services .service-card{top:calc(20px + var(--index)*3px)}}
-@media(prefers-reduced-motion:reduce){#services .service-card{position:relative;top:auto;transform:none!important;animation:none}}
-@media(prefers-reduced-motion:no-preference){
-  #services .service-card{margin-bottom:0}
-  .service-card + .service-marker{margin-top:clamp(85px,17vh,180px)}
-  #serviceRows::after{content:'';display:block;height:22vh}
-}
+
 
 .innerpage header{color:var(--ink);background:color-mix(in srgb,var(--surface) 95%,transparent);border-radius:22px;padding-block:12px}
 .innerpage main{padding-top:84px}
@@ -229,9 +225,20 @@ body {padding:var(--frame)}
 .detailintro h1 {line-height:1;scale:1;text-wrap:wrap;max-width:68%;font-size:7.61vw}
 .detailintro {padding-top:7.15vw;gap:5.7vw}
 .detailintro .schematic {stroke-width:1.25}
-header,.innerpage header {inset:var(--frame) var(--frame) auto}
+/* Keep the same box when the floating border becomes visible. */
+body {--nav-top-edge:max(var(--frame),env(safe-area-inset-top))}
+header,header.past,.innerpage header {
+  inset:var(--nav-top-edge) var(--frame) auto;
+  border:1px solid transparent;
+  padding:.6vw calc(var(--pad) - 1px);
+}
+header .talk,header #menu {display:inline-flex;align-items:center}
+header #menu i {margin-block:0}
+@media (pointer:coarse) {
+  header .talk,header #menu {min-height:44px}
+}
 .innerpage header {background:transparent}
-.innerpage header.raised,header.past {background:color-mix(in srgb,var(--surface) 87%,transparent);border:1px solid var(--line);box-shadow:0 6px 25px #20212410;backdrop-filter:blur(18px);padding:.6vw .75vw .6vw 1.5vw;border-radius:14px}
+.innerpage header.raised,header.past {background:color-mix(in srgb,var(--surface) 87%,transparent);border:1px solid var(--line);box-shadow:0 6px 25px #20212410;backdrop-filter:blur(18px);border-radius:14px}
 .innerpage:has(.industry-scene) header:not(.raised),body:has(.switchstage) header:not(.raised){background:transparent}
 .innerpage .talk {background:var(--paper)}
 body:has(.switchstage) .talk,.innerpage:has(.industry-scene) .talk {background:var(--surface)}
@@ -392,10 +399,6 @@ footer .foot-top,footer small {align-self:end;margin-top:3vw}
   .story-screen {position:relative;top:auto;height:auto;min-height:0;padding:54px 12px;gap:24px}
   .story-screen .story-lines {grid-area:auto}
   .story-lines span {transform:none;visibility:visible!important}
-  #services .service-card {position:relative;top:auto;margin:0 0 16px}
-  .service-card + .service-marker {margin:0}
-  #serviceRows {padding-bottom:0}
-  #serviceRows::after {display:none}
   .enquire .pillrows {display:none}
   .mobile-service {display:grid;max-width:100%;gap:8px}
   .enquire .mobile-service select {min-width:0;font-size:16px;background:var(--enquiry-selected);color:var(--enquiry-navy)}
@@ -414,7 +417,7 @@ footer .foot-top,footer small {align-self:end;margin-top:3vw}
   header, .innerpage header, .innerpage header.raised, header.past,
   .innerpage:has(.industry-scene) header:not(.raised), body:has(.switchstage) header:not(.raised) {
     position:sticky;
-    inset:0 auto auto;
+    inset:var(--nav-top-edge) auto auto;
     z-index:9;
     gap:4px 8px;
     flex-wrap:wrap;
@@ -438,7 +441,8 @@ footer .foot-top,footer small {align-self:end;margin-top:3vw}
   .story-screen {padding:clamp(28px,8vw,52px) 20px}
   .workcards {gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .workcards article:nth-child(n) {width:auto;min-height:0;padding:20px;margin:0;opacity:1;transform:none;rotate:none;translate:none}
-  #services .service-card {min-height:0}
+  #services .service-card {min-height:clamp(320px,48svh,440px)}
+  @media(prefers-reduced-motion:reduce) {#services .service-card {min-height:0;margin:0 auto 16px}}
   .detailintro {padding-top:35px}
   .detailintro p {max-width:100%}
   input, select, textarea {font-size:16px}
@@ -474,7 +478,6 @@ body:has(.switchstage) .talk:hover, .innerpage:has(.industry-scene) .talk:hover 
 
 @media (max-width:720px) {
   body {padding-left:max(var(--frame),env(safe-area-inset-left));padding-right:max(var(--frame),env(safe-area-inset-right))}
-  header,.innerpage header {padding-top:max(6px,env(safe-area-inset-top))}
   footer {padding-bottom:max(var(--pad),env(safe-area-inset-bottom))}
   footer nav a,.footer-contact a,footer .foot-top {display:inline-flex;align-items:center;min-height:44px}
   .enquire #back,.enquire .pillrow button {min-height:44px}
@@ -584,36 +587,38 @@ body:has(.switchstage) .talk:hover, .innerpage:has(.industry-scene) .talk:hover 
 }
 @media(max-width:720px){.enquire .pillrows{display:grid}.enquire .mobile-service{display:none}.enquire .pilltrack{gap:1.8vw}}
 /* Keep all six choices reachable when movement stops. */
-.enquire .pillrow:has(:focus-visible) {overflow-x:auto}
-.enquire .pillrow:has(:focus-visible) .pilltrack {animation:none;transform:none}
-.enquire .pillrow:has(:focus-visible) button[aria-hidden] {display:none}
+.enquire .pillrows:not([data-draggable]) .pillrow:has(:focus-visible) {overflow-x:auto}
+.enquire .pillrows:not([data-draggable]) .pillrow:has(:focus-visible) .pilltrack {animation:none;transform:none}
+.enquire .pillrows:not([data-draggable]) .pillrow:has(:focus-visible) button[aria-hidden] {display:none}
 .enquire .pillrow button:focus-visible {outline-offset:-6px}
 @media(prefers-reduced-motion:reduce){
-  .enquire .pillrow {overflow-x:auto}
-  .enquire .pillrows .pillrow .pilltrack {transform:none;will-change:auto}
-  .enquire .pillrow button[aria-hidden] {display:none}
+  .enquire .pillrows:not([data-draggable]) .pillrow {overflow-x:auto}
+  .enquire .pillrows:not([data-draggable]) .pillrow .pilltrack {transform:none;will-change:auto}
+  .enquire .pillrows:not([data-draggable]) .pillrow button[aria-hidden] {display:none}
 }
 
-/* Retain the original stacked-card scroll sequence on touch-sized screens. */
-@media (max-width:720px) and (prefers-reduced-motion:no-preference) {
-  #services .service-card {
-    position:sticky;
-    top:min(calc(76px + var(--index)*4px),calc(100svh - var(--card-height, 380px) - 16px));
-    z-index:calc(1 + var(--index));
-    min-height:clamp(320px,48svh,440px);
-    margin-bottom:0;
-    transform-origin:center 20%;
-  }
-  #services .service-card + .service-marker {margin-top:clamp(40px,12svh,108px)}
-  #serviceRows::after {display:block;height:14svh}
+/* Only the homepage moves the rows directly, including during keyboard navigation. */
+.enquire .pillrows[data-draggable] .pillrow {
+  min-width:0;
+  overflow:clip;
+  touch-action:pan-y pinch-zoom;
+  -webkit-user-select:none;
+  user-select:none;
+  cursor:grab;
 }
+.enquire .pillrows[data-draggable] .pillrow button {
+  cursor:grab;
+  touch-action:pan-y pinch-zoom;
+  -webkit-user-drag:none;
+}
+.enquire .pillrows[data-draggable] .pillrow[data-dragging],
+.enquire .pillrows[data-draggable] .pillrow[data-dragging] button {cursor:grabbing}
+
 @media (min-width:721px) and (max-height:620px) {
   #services .service-card {padding:22px 28px;min-height:250px}
   #services .service-card p {max-width:80%;font-size:16px;line-height:1.45}
   #services .service-card h3 {margin:10px 0}
   #services .service-more {translate:none;margin-top:14px;min-height:44px}
-  #services .service-card {top:min(calc(86px + var(--index)*3px),calc(100svh - var(--card-height, 260px) - 12px))}
-  .stack>h2 {position:static}
 }
 
 /* Service-detail process cards respond to hover and tap selection. */

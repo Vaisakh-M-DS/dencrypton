@@ -57,12 +57,28 @@ const serviceCards = [...document.querySelectorAll('.service-card')];
 const serviceMarkers = [...document.querySelectorAll('.service-marker')];
 const shortScreen = matchMedia('(max-height:500px) and (pointer:coarse)');
 const compactCards = matchMedia('(max-width:720px), (max-height:620px)');
-const cardObserver = new ResizeObserver(entries => {
-  for (const {target} of entries) {
-    target.style.setProperty('--card-height', target.offsetHeight + 'px');
-  }
+const stack = el('services');
+const stackHeading = stack.querySelector('h2');
+function measureStack() {
+  const navBottom = parseFloat(getComputedStyle(header).top) + header.offsetHeight;
+  const headingTop = Math.ceil(navBottom) + 12;
+  const belowHeading = headingTop + stackHeading.offsetHeight + 20;
+  const step = compactCards.matches ? 4 : 6;
+  const tallest = Math.max(...serviceCards.map(card => card.offsetHeight));
+  const lastPin = innerHeight - tallest - 24 - step * (serviceCards.length - 1);
+  // If both won't fit, let the heading scroll out before the stack pins.
+  const keepHeading = !compactCards.matches && belowHeading <= lastPin;
+  const top = keepHeading ? belowHeading : Math.min(headingTop + 6, lastPin);
+  stack.style.setProperty('--heading-position', keepHeading ? 'sticky' : 'static');
+  stack.style.setProperty('--heading-top', keepHeading ? headingTop + 'px' : 'auto');
+  stack.style.setProperty('--stack-top', top + 'px');
+  stack.style.setProperty('--stack-step', step + 'px');
   scheduleStory();
-});
+}
+const cardObserver = new ResizeObserver(measureStack);
+cardObserver.observe(header, {box:'border-box'});
+cardObserver.observe(stackHeading);
+window.addEventListener('resize', measureStack);
 serviceCards.forEach((card, i) => {
   cardObserver.observe(card);
   // A sticky card can have keyboard focus underneath a later card.
@@ -77,10 +93,11 @@ serviceCards.forEach((card, i) => {
 });
 function paintServices() {
   if (motion.matches) return;
-  const bounds = document.getElementById('services').getBoundingClientRect();
+  const bounds = stack.getBoundingClientRect();
   if (bounds.bottom < 0 || bounds.top > innerHeight) return;
   const positions = serviceMarkers.map(marker => marker.getBoundingClientRect().top);
   const pins = serviceCards.map(card => parseFloat(getComputedStyle(card).top) || 0);
+  const sizes = serviceCards.map(card => [card.offsetWidth, card.offsetHeight]);
   const distance = Math.max(180,innerHeight * .55);
   const rotation = compactCards.matches ? .5 : 1;
   serviceCards.forEach((card,index) => {
@@ -88,7 +105,14 @@ function paintServices() {
     const arrival = Math.min(1,Math.max(0,(positions[index]-pin)/distance));
     const covered = Math.min(1,Math.max(0,1-((positions[index+1] ?? Infinity)-pin)/distance));
     const tilt = index % 2 ? rotation : -rotation;
-    card.style.transform = 'rotate('+tilt*(.8+arrival*4)+'deg) scale('+(1-.035*arrival-.045*covered)+')';
+    const angle = tilt * (.8 + arrival * 4);
+    const scale = 1 - .035 * arrival - .045 * covered;
+    // Rotate about the center, then align the bounding box's top to the marker.
+    const [width, height] = sizes[index];
+    const radians = Math.abs(angle) * Math.PI / 180;
+    const visualHeight = scale * (height * Math.cos(radians) + width * Math.sin(radians));
+    const offset = (visualHeight - height) / 2;
+    card.style.transform = `translateY(${offset}px) rotate(${angle}deg) scale(${scale})`;
   });
 }
 let storyFrame = 0;
