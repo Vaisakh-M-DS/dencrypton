@@ -89,6 +89,7 @@ for (const chooser of document.querySelectorAll('.enquire .chooser')) {
 
   function enableDragging() {
     const cycleMs = 75000;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const lifetime = new AbortController();
     const {signal} = lifetime;
     const advance = rows.map((row, index) => {
@@ -200,7 +201,7 @@ for (const chooser of document.querySelectorAll('.enquire .chooser')) {
       row.addEventListener('focusout', () => { keyboardFocus = null; }, {signal});
 
       return (time, elapsed) => {
-        if (!gesture && !keyboardFocus && time >= resumeAt) {
+        if (!reducedMotion.matches && !gesture && !keyboardFocus && time >= resumeAt) {
           move(offset + direction * cycle * elapsed / cycleMs);
         }
       };

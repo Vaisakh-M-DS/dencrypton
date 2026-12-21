@@ -651,3 +651,12 @@ body:has(.switchstage) .talk:hover, .innerpage:has(.industry-scene) .talk:hover 
     to {opacity:1;transform:none}
   }
 }
+
+.footer-contact a, .enquire .note a {overflow-wrap:anywhere}
+.footer-contact a {justify-self:start;max-width:100%}
+.enquire .note a {text-decoration:underline}
+@media (max-width:480px) {
+  footer {grid-template-columns:minmax(0,1fr)}
+  footer > * {grid-column:1}
+  .footer-contact {gap:2px}
+}
